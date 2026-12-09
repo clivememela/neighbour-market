@@ -1,0 +1,192 @@
+{
+  "sellers": [
+    {
+      "name": "test message",
+      "email": "test@message.com",
+      "password": "abc@password123",
+      "id": "Xb5YvLrTu2k"
+    },
+    {
+      "name": "test2 message2",
+      "email": "test2@message2.com",
+      "password": "abc2@password123",
+      "id": "ec-VgMuPVd4"
+    },
+    {
+      "name": "test3 message3",
+      "email": "test3@message3.com",
+      "password": "abc3@password123",
+      "id": "WVHLYgCUfMg"
+    },
+    {
+      "name": "test4 message4",
+      "email": "test4@message4.com",
+      "password": "abc4@password123",
+      "id": "BqL20xTaI7I"
+    },
+    {
+      "name": "test5 message5",
+      "email": "test5@message5.com",
+      "password": "abc5@password123",
+      "id": "4rSMgS7"
+    },
+    {
+      "name": "stephne",
+      "email": "stephnea@sasbo.org.za",
+      "password": "stephnea",
+      "id": "P24G2Jh"
+    },
+    {
+      "name": "test6 message6",
+      "email": "test6@message6.com",
+      "password": "test6@message6",
+      "id": "Cbw5BOb"
+    },
+    {
+      "name": "test7 message7",
+      "email": "test7@message7.com",
+      "password": "test6@message6",
+      "id": "rjKkSKp"
+    },
+    {
+      "name": "test8 message8",
+      "email": "test8@message8.com",
+      "password": "test6@message64",
+      "id": "oeiN8RT"
+    },
+    {
+      "name": "test9 message9",
+      "email": "test9@message9.com",
+      "password": "test9@message9",
+      "id": "IERtxUX"
+    }
+  ],
+  "products": [
+    {
+      "name": "Samsung m 40",
+      "price": "550",
+      "category": "mobile",
+      "color": "white",
+      "description": "this is a Samsung product",
+      "imageUrl": "https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcSOO1JDPUNwcPiqzHYhaL_zpJA0Ymlr6mD9sSgTPad_JYdrk-o",
+      "id": 1
+    },
+    {
+      "name": "IPhone 14",
+      "price": "100000",
+      "category": "mobile",
+      "color": "black",
+      "description": "An Apple Product",
+      "imageUrl": "https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcSOO1JDPUNwcPiqzHYhaL_zpJA0Ymlr6mD9sSgTPad_JYdrk-o",
+      "id": 2
+    },
+    {
+      "name": "HP Laptop",
+      "price": "50000",
+      "category": "Laptop",
+      "color": "Silver",
+      "description": "HP laptop for students and professionals",
+      "imageUrl": "https://www.91-cdn.com/hub/wp-content/uploads/2022/07/Top-laptop-brands-in-India.jpg",
+      "id": 3
+    },
+    {
+      "name": "Nike Shoes",
+      "price": "2000",
+      "category": "Shoes",
+      "color": "Black",
+      "description": "Best shoes for Running",
+      "imageUrl": "https://static.nike.com/a/images/t_PDP_1280_v1/f_auto,q_auto:eco/1eeaacc0-e07c-4024-a5f7-57f2fd23e8a2/air-max-270-g-golf-shoe-Z6vCfs.png",
+      "id": 4
+    },
+    {
+      "name": "Levi Jeans",
+      "price": "5000",
+      "category": "Jeans",
+      "color": "Blue",
+      "description": "Comfortable jeans for men",
+      "imageUrl": "https://www.filmibeat.com/wimg/desktop/2012/12/13548612746596.jpg",
+      "id": 5
+    },
+    {
+      "name": "Toy Truck",
+      "price": "500",
+      "category": "Toy",
+      "color": "Red",
+      "description": "A toy for a 5-year-old child",
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0011/8367/8476/products/Truck2_1400x.png?v=1662789388",
+      "id": 6
+    },
+    {
+      "name": "Google Pixel Watch 5 45 mm Smartwatch",
+      "price": "2000",
+      "category": "Watch",
+      "color": "Olive",
+      "description": "Noise smart watch for man and women both",
+      "imageUrl": "https://cdn.jiostore.online/v2/jmd-asp/jdprod/wrkr/products/pictures/item/free/original/google/494832736/0/RsZTxyNPUX-uOn0tt6R4-Google-Pixel-Watch-5-Olive-494832736-i-1.jpg",
+      "id": 7
+    }
+  ],
+  "cart": [],
+  "orders": [
+    {
+      "email": "",
+      "address": "",
+      "contact": "",
+      "totalPrice": 158150,
+      "userId": 6,
+      "items": [
+        {
+          "name": "Nike Shoes",
+          "price": "2000",
+          "quantity": 1,
+          "imageUrl": "https://static.nike.com/a/images/t_PDP_1280_v1/f_auto,q_auto:eco/1eeaacc0-e07c-4024-a5f7-57f2fd23e8a2/air-max-270-g-golf-shoe-Z6vCfs.png"
+        },
+        {
+          "name": "HP Laptop",
+          "price": "50000",
+          "quantity": 1,
+          "imageUrl": "https://www.91-cdn.com/hub/wp-content/uploads/2022/07/Top-laptop-brands-in-India.jpg"
+        },
+        {
+          "name": "IPhone 14",
+          "price": "100000",
+          "quantity": 1,
+          "imageUrl": "https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcSOO1JDPUNwcPiqzHYhaL_zpJA0Ymlr6mD9sSgTPad_JYdrk-o"
+        },
+        {
+          "name": "Samsung m 40",
+          "price": "550",
+          "quantity": 1,
+          "imageUrl": "https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcSOO1JDPUNwcPiqzHYhaL_zpJA0Ymlr6mD9sSgTPad_JYdrk-o"
+        },
+        {
+          "name": "Levi Jeans",
+          "price": "5000",
+          "quantity": 1,
+          "imageUrl": "https://www.filmibeat.com/wimg/desktop/2012/12/13548612746596.jpg"
+        },
+        {
+          "name": "Toy Truck",
+          "price": "500",
+          "quantity": 1,
+          "imageUrl": "https://cdn.shopify.com/s/files/1/0011/8367/8476/products/Truck2_1400x.png?v=1662789388"
+        }
+      ],
+      "id": 1
+    }
+  ],
+  "users": [
+    {
+      "name": "clive",
+      "email": "clive@user.com",
+      "password": "12345",
+      "id": 5
+    },
+    {
+      "name": "bongani",
+      "email": "bongani@user.com",
+      "password": "12345",
+      "id": 6
+    }
+  ]
+}

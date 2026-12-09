@@ -1,0 +1,88 @@
+<div class="cart-page">
+  <h1>My Cart</h1>
+  <div class="row">
+    <div class="col-sm-8 details">
+      @if (quantityError) {
+        <p class="quantity-error" role="alert">{{ quantityError }}</p>
+      }
+      @for (cart of cartData; track cart.id) {
+        <ul>
+          <li><img [src]="cart.imageUrl" [alt]="cart.name" /></li>
+          <li><span>{{ cart.name }}</span></li>
+          <li><span>Price: R{{ cart.price }}</span></li>
+          <li>
+            <div class="quantity-control">
+              <span>Quantity:</span>
+              <button
+                type="button"
+                aria-label="Decrease quantity"
+                (click)="changeQuantity(cart, -1)"
+                [disabled]="ordering || updatingCartIds.has(cart.id ?? -1) || (cart.quantity ?? 1) <= 1"
+              >
+                -
+              </button>
+              <span>{{ cart.quantity ?? 1 }}</span>
+              <button
+                type="button"
+                aria-label="Increase quantity"
+                (click)="changeQuantity(cart, 1)"
+                [disabled]="ordering || updatingCartIds.has(cart.id ?? -1) || (cart.quantity ?? 1) >= 20"
+              >
+                +
+              </button>
+            </div>
+          </li>
+          <li>
+            <button
+              class="form-button"
+              (click)="removeToCart(cart.id)"
+              [disabled]="ordering || updatingCartIds.has(cart.id ?? -1)"
+            >
+              Remove
+            </button>
+          </li>
+        </ul>
+      } @empty {
+        <p class="empty-cart">No items available in cart. <a routerLink="/">Continue Shopping</a></p>
+      }
+    </div>
+    <div class="col-sm-4 summary">
+      @if (!showCheckout) {
+        <h3>Summary</h3>
+        <ul>
+          <li><span>Amount:</span><span>R{{ priceSummary.price }}</span></li>
+          <li><span>Tax:</span><span>R{{ priceSummary.tax }}</span></li>
+          <li><span>Delivery:</span><span>R{{ priceSummary.delivery }}</span></li>
+          <li><span>Discount:</span><span>R{{ priceSummary.discount }}</span></li>
+          <li>
+            <span><h4>Total</h4></span>
+            <span><h4>R{{ priceSummary.total }}</h4></span>
+          </li>
+        </ul>
+        <button
+          (click)="checkout()"
+          class="form-button max-width"
+          [disabled]="!cartData?.length || updatingCartIds.size > 0"
+        >
+          Checkout
+        </button>
+      } @else {
+        <h3>Shipping Details</h3>
+        <p class="message-p">{{ orderMsg }} @if (orderMsg) { <a routerLink="/my-orders">View My Orders</a> }</p>
+        <form #orderData="ngForm" (ngSubmit)="orderNow(orderData.value)">
+          <input type="text" class="form-input max-width" name="email" placeholder="Email" ngModel required />
+          <input type="text" class="form-input max-width" name="address" placeholder="Address" ngModel required />
+          <input type="text" class="form-input max-width" name="contact" placeholder="Contact" ngModel required />
+          <p><b>Total: R{{ priceSummary.total }}</b></p>
+          <p><b>Payment: Pay on delivery</b></p>
+          <div class="checkout-actions">
+            <button type="button" class="form-button" (click)="showCheckout = false" [disabled]="ordering || !!orderMsg">Back</button>
+            <button class="form-button" [disabled]="ordering || !!orderMsg">
+              {{ ordering ? 'Placing Order...' : 'Order Now' }}
+            </button>
+          </div>
+        </form>
+      }
+    </div>
+  </div>
+</div>

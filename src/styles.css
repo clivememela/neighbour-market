@@ -1,3 +1,142 @@
-/* You can add global styles to this file, and also import other style files */
+body {
+  margin: 0;
+  font-family: sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
 
-@import 'tailwindcss';
+.app-container {
+  margin-left: 5%;
+  margin-right: 5%;
+}
+
+ngb-carousel {
+  position: relative;
+  display: block;
+}
+
+.carousel-control-prev,
+.carousel-control-next {
+  position: absolute;
+  top: 50%;
+  z-index: 2;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 2px solid blue;
+  border-radius: 50%;
+  background: white;
+  opacity: 1;
+  transform: translateY(-50%);
+  cursor: pointer;
+}
+
+.carousel-control-prev {
+  left: 12px;
+}
+
+.carousel-control-next {
+  right: 12px;
+}
+
+.carousel-control-prev-icon,
+.carousel-control-next-icon {
+  display: block;
+  width: 24px;
+  height: 24px;
+  margin: auto;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 24px 24px;
+}
+
+.carousel-control-prev-icon {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M15.5 4.5 7.5 12l8 7.5' fill='none' stroke='blue' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+
+.carousel-control-next-icon {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='m8.5 4.5 8 7.5-8 7.5' fill='none' stroke='blue' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+
+ngb-carousel .carousel-indicators {
+  position: absolute;
+  right: 0;
+  bottom: 12px;
+  left: 0;
+  z-index: 2;
+  display: flex;
+  visibility: visible;
+  justify-content: center;
+  gap: 8px;
+  margin: 0;
+}
+
+ngb-carousel .carousel-indicators button[data-bs-target] {
+  display: block;
+  flex: 0 0 32px;
+  width: 32px;
+  height: 8px;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background-color: #222;
+  opacity: 1;
+  cursor: pointer;
+}
+
+ngb-carousel .carousel-indicators button[data-bs-target].active {
+  background-color: blue;
+}
+
+.common-form {
+  display: flex;
+  flex-direction: column;
+  width: 400px;
+  margin: auto;
+}
+
+.form-input {
+  height: 35px;
+  margin-bottom: 20px;
+  border: 1px solid blue;
+  padding-left: 15px;
+  color: blue;
+  border-radius: 5px;
+}
+.form-button {
+  background-color: blue;
+  color: white;
+  min-height: 35px;
+  padding: 6px 12px;
+  border: 1px solid blue;
+  cursor: pointer;
+  border-radius: 5px;
+  white-space: nowrap;
+}
+.message-p {
+  font-weight: bold;
+  text-align: center;
+  margin: 10px 0;
+  color: green;
+}
+
+.error-p {
+  color: red;
+  font-weight: bold;
+  text-align: center;
+  margin: 10px 0;
+}
+
+button:disabled {
+  background-color: grey;
+  color: white;
+  height: 35px;
+  border: 1px solid grey;
+  cursor: not-allowed;
+  border-radius: 5px;
+  cursor: not-allowed;
+}
+
+.max-width {
+  width: 100%;
+}

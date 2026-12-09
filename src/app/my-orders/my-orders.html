@@ -1,0 +1,70 @@
+<div class="my-orders">
+    @if (cancelMsg) {
+        <div class="toast">Order has been cancelled.</div>
+    }
+    <h1>My Orders</h1>
+    @if (orderData?.length) {
+        <div class="order-header row">
+            <div class="col-sm-1"><span>Order</span></div>
+            <div class="col-sm-2"><span>Order Id</span></div>
+            <div class="col-sm-3"><span>Summary</span></div>
+            <div class="col-sm-2"><span>Total Price</span></div>
+            <div class="col-sm-2"><span>Status</span></div>
+            <div class="col-sm-2"><span>Action</span></div>
+        </div>
+        @for (order of orderData; track order.id) {
+            <div class="row order-row">
+                <div class="col-sm-1">
+                    <img class="order-img" src="https://www.clipartmax.com/png/middle/210-2106541_track-my-order-beach-volleyball.png" alt="" />
+                </div>
+                <div class="col-sm-2"><span>#{{ order.id }}</span></div>
+                <div class="col-sm-3">
+                    <span class="view-link" (click)="viewOrder(order)">View Order</span>
+                </div>
+                <div class="col-sm-2"><span>R{{ order.totalPrice }}</span></div>
+                <div class="col-sm-2"><span class="status">In Progress</span></div>
+                <div class="col-sm-2">
+                    <button class="form-button" (click)="cancelOrder(order.id)">Cancel Order</button>
+                </div>
+            </div>
+        }
+    } @else {
+        <p class="empty-orders">No orders available. <a routerLink="/">Continue Shopping</a></p>
+    }
+</div>
+
+@if (selectedOrder) {
+    <div class="modal-overlay" (click)="closeModal()">
+        <div class="modal-box" (click)="$event.stopPropagation()">
+            <div class="modal-header">
+                <h3>Order #{{ selectedOrder.id }}</h3>
+                <span class="modal-close" (click)="closeModal()">✕</span>
+            </div>
+            <div class="modal-body">
+                <p><b>Email:</b> {{ selectedOrder.email }}</p>
+                <p><b>Address:</b> {{ selectedOrder.address }}</p>
+                <p><b>Contact:</b> {{ selectedOrder.contact }}</p>
+                <p><b>Total Price:</b> R{{ selectedOrder.totalPrice }}</p>
+                <p><b>Payment:</b> Pay on delivery</p>
+                <p><b>Status:</b> <span class="status">In Progress</span></p>
+                @if (selectedOrder.items?.length) {
+                    <hr />
+                    <h4>Items Ordered</h4>
+                    @for (item of selectedOrder.items; track item.name) {
+                        <div class="modal-item">
+                            <img [src]="item.imageUrl" [alt]="item.name" />
+                            <div>
+                                <p><b>{{ item.name }}</b></p>
+                                <p>Price: R{{ item.price }} &nbsp;|&nbsp; Qty: {{ item.quantity }}</p>
+                            </div>
+                        </div>
+                    }
+                }
+            </div>
+            <div class="modal-footer">
+                <button class="form-button" (click)="cancelOrder(selectedOrder!.id)">Cancel Order</button>
+                <button class="form-button" (click)="closeModal()">Close</button>
+            </div>
+        </div>
+    </div>
+}

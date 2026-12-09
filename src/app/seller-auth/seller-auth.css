@@ -1,0 +1,51 @@
+h1, .seller-auth-center {
+  text-align: center;
+  color: blue;
+}
+
+h1, .seller-center {
+  text-align: center;
+  color: blue;
+}
+
+.error {
+  color: red;
+  font-size: 13px;
+  margin: 2px 0 0 0;
+}
+
+.field-group {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 4px;
+}
+
+.password-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.password-wrapper .form-input {
+  width: 100%;
+}
+
+.toggle-password {
+  position: absolute;
+  right: 10px;
+  cursor: pointer;
+  font-size: 16px;
+  user-select: none;
+}
+
+.auth-switch {
+  text-align: center;
+  font-size: 14px;
+  margin-top: 8px;
+}
+
+.auth-switch a {
+  color: blue;
+  cursor: pointer;
+  text-decoration: underline;
+}

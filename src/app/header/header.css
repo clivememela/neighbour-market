@@ -1,0 +1,162 @@
+.nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.nav h1 {
+  color: blue;
+  margin: 0;
+  font-size: 30px;
+}
+
+.nav .nav-search {
+  position: relative;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  margin-left: 5%;
+  margin-right: 5%;
+}
+
+.nav .nav-search .search-field {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+}
+
+.nav .nav-search input {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  color: blue;
+  border: 1px solid blue;
+  height: 26px;
+  border-radius: 5px;
+}
+
+.nav .nav-search button {
+  margin-left: 8px;
+  background-color: blue;
+  color: white;
+  border: 1px solid blue;
+  height: 30px;
+  width: 80px;
+  cursor: pointer;
+  border-radius: 5px;
+}
+
+.nav ul {
+  display: inline-flex;
+  margin: 0;
+  padding: 0;
+  list-style-type: none;
+}
+
+.nav ul li {
+  padding-left: 15px;
+}
+
+.nav ul li a {
+  text-decoration: none;
+  color: blue;
+  font-size: 15px;
+}
+
+.nav ul li a:hover {
+  text-decoration: underline;
+}
+
+.nav ul a {
+    text-decoration: none;
+    color: blue;
+    cursor: pointer;
+}
+
+h1 a{
+  color: blue;
+  text-decoration: none;
+}
+
+h1 a:hover {
+  text-decoration: underline;
+}
+
+.nav .nav-search .suggested-search {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  z-index: 20;
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border: 1px solid #ddd;
+  background-color: #fff;
+}
+
+.nav .nav-search .suggested-search li {
+  display: block;
+  padding: 5px;
+  border: 1px solid #ddd;
+}
+
+.nav .nav-search .suggested-search li a {
+  display: block;
+  cursor: pointer;
+  color: blue;
+}
+
+@media (max-width: 600px) {
+  .nav {
+    flex-wrap: wrap;
+    align-items: center;
+    row-gap: 6px;
+  }
+
+  .nav h1 {
+    flex: 0 0 100%;
+    font-size: 18px;
+    white-space: nowrap;
+  }
+
+  .nav .nav-search {
+    flex: 1 1 100%;
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+  }
+
+  .nav .nav-search .search-field {
+    min-width: 0;
+  }
+
+  .nav .nav-search input {
+    min-width: 0;
+  }
+
+  .nav .nav-search button {
+    flex: 0 0 50px;
+    width: 50px;
+    margin-left: 6px;
+  }
+
+  .nav ul.nav-links {
+    flex: 1 1 100%;
+    width: 100%;
+    flex-wrap: wrap;
+    row-gap: 6px;
+  }
+
+  .nav ul li {
+    flex: 0 0 auto;
+    padding-left: 0;
+    margin-right: 12px;
+  }
+
+  .nav ul li a {
+    font-size: 11px;
+  }
+}

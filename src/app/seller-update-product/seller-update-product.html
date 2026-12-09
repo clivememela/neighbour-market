@@ -1,0 +1,73 @@
+<div class="update-product">
+  <div class="add-product-header">
+    <h2>Update Product</h2>
+  </div>
+  @if (productData) {
+    <form
+      #updateProduct="ngForm"
+      (ngSubmit)="submit(updateProduct.value)"
+      class="common-form"
+      novalidate
+    >
+      <input
+        class="form-input"
+        type="text"
+        name="name"
+        placeholder="Enter product name"
+        required
+        [ngModel]="productData.name"
+        (ngModelChange)="clearMessage()"
+      />
+      <input
+        class="form-input"
+        type="text"
+        name="price"
+        placeholder="Enter product price"
+        required
+        [ngModel]="productData.price"
+        (ngModelChange)="clearMessage()"
+      />
+      <input
+        class="form-input"
+        type="text"
+        name="category"
+        placeholder="Enter category name"
+        required
+        [ngModel]="productData.category"
+        (ngModelChange)="clearMessage()"
+      />
+      <input
+        class="form-input"
+        type="text"
+        name="color"
+        placeholder="Enter product color"
+        required
+        [ngModel]="productData.color"
+        (ngModelChange)="clearMessage()"
+      />
+      <textarea
+        class="form-input"
+        name="description"
+        placeholder="Enter product description"
+        required
+        [ngModel]="productData.description"
+        (ngModelChange)="clearMessage()"
+      ></textarea>
+      <input
+        class="form-input"
+        type="text"
+        name="imageUrl"
+        placeholder="Enter product image url"
+        required
+        [ngModel]="productData.imageUrl"
+        (ngModelChange)="clearMessage()"
+      />
+      @if (updateProductMessage) {
+        <p class="message-p" [style.color]="messageSuccess ? 'green' : 'red'">
+          {{ updateProductMessage }}
+        </p>
+      }
+      <button class="form-button" type="submit">Update product</button>
+    </form>
+  }
+</div>

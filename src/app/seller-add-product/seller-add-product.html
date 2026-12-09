@@ -1,0 +1,71 @@
+<div class="add-product">
+  <div class="add-product-header">
+    <h2>Add New Product</h2>
+  </div>
+  <form #addProduct="ngForm" (ngSubmit)="submit(addProduct.value)" class="common-form" novalidate>
+    <input
+      class="form-input"
+      type="text"
+      id="name"
+      name="name"
+      placeholder="Enter product name"
+      required
+      ngModel
+      #nameField="ngModel"
+    />
+    <input
+      class="form-input"
+      type="text"
+      id="name"
+      name="price"
+      placeholder="Enter product price"
+      required
+      ngModel
+      #nameField="ngModel"
+    />
+    <input
+      class="form-input"
+      type="text"
+      id="name"
+      name="category"
+      placeholder="Enter category name"
+      required
+      ngModel
+      #nameField="ngModel"
+    />
+    <input
+      class="form-input"
+      type="text"
+      id="name"
+      name="color"
+      placeholder="Enter product color"
+      required
+      ngModel
+      #nameField="ngModel"
+    />
+    <textarea
+      class="form-input"
+      type="text"
+      id="name"
+      name="description"
+      placeholder="Enter product description"
+      required
+      ngModel
+      #nameField="ngModel"
+    ></textarea>
+    <input
+      class="form-input"
+      type="string"
+      id="name"
+      name="imageUrl"
+      placeholder="Enter product imgage url"
+      required
+      ngModel
+      #nameField="ngModel"
+    />
+    <button class="form-button" type="submit">Add product</button>
+    <p class="message-p" [style.color]="messageSuccess ? 'green' : 'red'">
+      {{ addProductMessage }}
+    </p>
+  </form>
+</div>

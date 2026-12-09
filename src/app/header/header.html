@@ -1,0 +1,61 @@
+<nav class="nav">
+  <h1><a routerLink="">E-Commerce</a></h1>
+  @if (menuType !== 'seller') {
+    <div class="nav-search">
+      <div class="search-field">
+        <input
+          type="text"
+          #searchInput
+          (keyup)="searchProduct($event)"
+          (keyup.enter)="submitSearch(searchInput.value)"
+          (blur)="hideSearchAfterBlur()"
+          placeholder="Search for products..."
+        />
+        @if (searchResult?.length) {
+          <ul class="suggested-search">
+            @for (item of searchResult; track item.id) {
+              <li>
+                <a [routerLink]="['/details', item.id]">{{ item.name }}</a>
+              </li>
+            }
+          </ul>
+        }
+      </div>
+      <button type="button" (click)="submitSearch(searchInput.value)">Search</button>
+    </div>
+  }
+  @switch (menuType) {
+    @case ('default') {
+      <ul class="nav-links nav-links-default">
+        <li><a routerLink="">Home</a></li>
+        <li><a routerLink="seller-auth">Seller</a></li>
+        <li>
+          <a href="#">Cart({{ cartItems }})</a>
+        </li>
+        <li><a routerLink="user-auth">Login or Sign-up</a></li>
+      </ul>
+    }
+    @case ('seller') {
+      <ul class="nav-links nav-links-seller">
+        <li><a routerLink="seller-home">List</a></li>
+        <li><a routerLink="seller-add-product">Add Product</a></li>
+        <li>
+          <a href="#" style="text-transform: capitalize">{{ sellerName }} | titlecase</a>
+        </li>
+        <li><a (click)="logout()">Logout</a></li>
+      </ul>
+    }
+    @case ('user') {
+      <ul class="nav-links nav-links-user">
+        <li><a routerLink="my-orders">My Orders</a></li>
+        <li>
+          <a href="#" style="text-transform: capitalize">{{ userName }}</a>
+        </li>
+        <li>
+          <a routerLink="cart-page">Cart({{ cartItems }})</a>
+        </li>
+        <li><a (click)="userLogout()">Logout</a></li>
+      </ul>
+    }
+  }
+</nav>

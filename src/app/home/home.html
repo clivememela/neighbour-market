@@ -1,0 +1,46 @@
+@if (popularProducts.length) {
+  <ngb-carousel [showNavigationArrows]="true" [showNavigationIndicators]="true">
+    @for (item of popularProducts; track item.id) {
+      <ng-template ngbSlide>
+        <div class="picsum-img-wrapper">
+          <a routerLink="/details/{{ item.id }}">
+            <img class="product-header-image" [src]="item.imageUrl" [alt]="item.name" width="1200" height="600" />
+          </a>
+        </div>
+        <div class="carousel-caption">
+          <h3>{{ item.name }}</h3>
+          <p>{{ item.description }}</p>
+        </div>
+      </ng-template>
+    }
+  </ngb-carousel>
+}
+<div class="product-list-wrapper">
+  <h3>Trending Products</h3>
+  <div class="row">
+    @for (item of trendingProducts; track item.id) {
+      <div class="col-sm-3">
+        <div class="product-item">
+          <img [src]="item.imageUrl" [alt]="item.name" width="400" height="300" />
+          <div class="product-details">
+            <h6 class="name-head">{{ item.name }}</h6>
+            <div class="product-price">
+              <h6>Price: R{{ item.price }}</h6>
+            </div>
+            <div class="product-color">
+              <h6>Color:{{ item.color }}</h6>
+            </div>
+          </div>
+          <div class="product-footer">
+            <a routerLink="/details/{{ item.id }}">View Details</a>
+            @if (isInCart(item.id)) {
+              <a (click)="removeFromCart(item)">Remove from Cart</a>
+            } @else {
+              <a (click)="addToCart(item)">Add to Cart</a>
+            }
+          </div>
+        </div>
+      </div>
+    }
+  </div>
+</div>
