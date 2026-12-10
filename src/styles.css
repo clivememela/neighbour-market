@@ -5,6 +5,85 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
+:root {
+  --app-control-radius: 12px;
+  --app-primary-blue: blue;
+}
+
+.mat-mdc-button-base:not(.mat-mdc-button):not(.mat-mdc-icon-button):not(:disabled):not(
+    .mat-mdc-button-disabled
+  ) {
+  background-color: var(--app-primary-blue) !important;
+  color: white !important;
+}
+
+.mat-mdc-button {
+  color: var(--app-primary-blue) !important;
+}
+
+.mat-mdc-icon-button {
+  color: var(--app-primary-blue) !important;
+}
+
+button:not(.mat-mdc-button-base):not(.item-details-close):not(.carousel-control-prev):not(
+    .carousel-control-next
+  ):not(.item-image-button
+  ):not(:disabled) {
+  background-color: var(--app-primary-blue);
+  color: white;
+}
+
+/* Consistent rounded corners across the application */
+.mat-mdc-card,
+.mat-mdc-dialog-container,
+.modal-box,
+.auth-card,
+.seller-auth-card,
+.product-form-card,
+.search-item,
+.search-state,
+.details,
+.summary,
+.checkout mat-card {
+  border-radius: 12px !important;
+  overflow: hidden;
+}
+
+button,
+button.form-button,
+.mat-mdc-button-base,
+.form-button {
+  border-radius: var(--app-control-radius) !important;
+}
+
+img,
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+textarea,
+textarea.form-input,
+select {
+  border-radius: var(--app-control-radius) !important;
+}
+
+.mat-mdc-form-field {
+  --mat-form-field-outlined-container-shape: var(--app-control-radius);
+  --mat-form-field-filled-container-shape: var(--app-control-radius);
+  --mat-form-field-container-vertical-padding: 12px;
+}
+
+.mat-mdc-button-base {
+  --mat-button-text-container-shape: var(--app-control-radius);
+  --mat-button-filled-container-shape: var(--app-control-radius);
+  --mat-button-protected-container-shape: var(--app-control-radius);
+  --mat-button-outlined-container-shape: var(--app-control-radius);
+  --mat-button-tonal-container-shape: var(--app-control-radius);
+  --mat-fab-container-shape: var(--app-control-radius);
+}
+
+.mat-mdc-button-base .mdc-button__ripple,
+.mat-mdc-button-base .mat-mdc-button-persistent-ripple::before {
+  border-radius: inherit !important;
+}
+
 .app-container {
   margin-left: 5%;
   margin-right: 5%;
@@ -106,12 +185,51 @@ ngb-carousel .carousel-indicators button[data-bs-target].active {
 .form-button {
   background-color: blue;
   color: white;
+  height: 35px;
   min-height: 35px;
   padding: 6px 12px;
   border: 1px solid blue;
+  box-sizing: border-box;
   cursor: pointer;
   border-radius: 5px;
   white-space: nowrap;
+}
+.quantity-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 100%;
+  flex-wrap: nowrap;
+}
+.quantity-group .quantity-button {
+  width: 35px;
+  min-width: 35px;
+  padding: 0;
+  text-align: center;
+}
+.quantity-group .quantity-value {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 50px;
+  min-width: 50px;
+  height: 26px;
+  box-sizing: border-box;
+  padding: 0;
+  border: 1px solid blue;
+  border-radius: 5px;
+  background-color: white;
+  color: blue;
+  font: inherit;
+  text-align: center;
+}
+.quantity-error {
+  color: red;
+  font-weight: bold;
+}
+.quantity-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
 }
 .message-p {
   font-weight: bold;

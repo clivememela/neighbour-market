@@ -3,9 +3,11 @@ import { ProductService } from '../services/product.service';
 import { product } from '../data-types';
 import { MatIconModule } from '@angular/material/icon';
 import { RouterLink } from '@angular/router';
+import { MatCardModule } from '@angular/material/card';
+import { MatButtonModule } from '@angular/material/button';
 
 @Component({
-  imports: [MatIconModule, RouterLink],
+  imports: [MatIconModule, RouterLink, MatCardModule, MatButtonModule],
   selector: 'app-seller-home',
   styleUrl: './seller-home.css',
   templateUrl: './seller-home.html',

@@ -1,7 +1,10 @@
 <div class="product-list">
-  <h1>Product List</h1>
-  <p class="message-p">{{ productMessage }}</p>
-  <table>
+  <mat-card>
+    <mat-card-header><mat-card-title>Product List</mat-card-title></mat-card-header>
+    <mat-card-content>
+      <p class="message-p">{{ productMessage }}</p>
+      <div class="seller-table-wrapper">
+        <table>
     <thead>
       <tr>
         <th>Image</th>
@@ -23,13 +26,16 @@
           <td>{{ item.category }}</td>
           <td>{{ item.description }}</td>
           <td>
-            <a class="delete-icon" (click)="deleteProduct(item.id)"><mat-icon>delete</mat-icon></a>
-            <a class="adjust-update-link" routerLink="/seller-update-product/{{ item.id }}">
-              <mat-icon>edit</mat-icon></a
+            <button mat-icon-button color="warn" (click)="deleteProduct(item.id)" aria-label="Delete product"><mat-icon>delete</mat-icon></button>
+            <button mat-icon-button color="primary" routerLink="/seller-update-product/{{ item.id }}" aria-label="Edit product">
+              <mat-icon>edit</mat-icon></button
             >
           </td>
         </tr>
       }
     </tbody>
   </table>
+      </div>
+    </mat-card-content>
+  </mat-card>
 </div>

@@ -1,88 +1,168 @@
 <div class="cart-page">
   <h1>My Cart</h1>
   <div class="row">
-    <div class="col-sm-8 details">
+    <mat-card class="col-sm-8 details">
+      @if (cartError) {
+        <p class="error-p" role="alert">{{ cartError }}</p>
+      }
       @if (quantityError) {
-        <p class="quantity-error" role="alert">{{ quantityError }}</p>
+        <p id="cart-quantity-error" class="quantity-error" role="alert">{{ quantityError }}</p>
       }
       @for (cart of cartData; track cart.id) {
         <ul>
-          <li><img [src]="cart.imageUrl" [alt]="cart.name" /></li>
-          <li><span>{{ cart.name }}</span></li>
-          <li><span>Price: R{{ cart.price }}</span></li>
-          <li>
-            <div class="quantity-control">
-              <span>Quantity:</span>
-              <button
-                type="button"
-                aria-label="Decrease quantity"
-                (click)="changeQuantity(cart, -1)"
-                [disabled]="ordering || updatingCartIds.has(cart.id ?? -1) || (cart.quantity ?? 1) <= 1"
-              >
-                -
-              </button>
-              <span>{{ cart.quantity ?? 1 }}</span>
-              <button
-                type="button"
-                aria-label="Increase quantity"
-                (click)="changeQuantity(cart, 1)"
-                [disabled]="ordering || updatingCartIds.has(cart.id ?? -1) || (cart.quantity ?? 1) >= 20"
-              >
-                +
-              </button>
-            </div>
-          </li>
-          <li>
-            <button
-              class="form-button"
+          <li class="image-item">
+            <img [src]="cart.imageUrl" [alt]="cart.name" />
+            <button mat-stroked-button color="warn"
               (click)="removeToCart(cart.id)"
               [disabled]="ordering || updatingCartIds.has(cart.id ?? -1)"
             >
+              <mat-icon>delete_outline</mat-icon>
               Remove
             </button>
           </li>
+          <li>
+            <span>{{ cart.name }}</span>
+          </li>
+          <li class="price-quantity-item">
+            <span class="item-price">Price: R{{ cart.price }}</span>
+            <div class="quantity-item">
+              <div class="quantity-group">
+                <span>Quantity:</span>
+                <button
+                  type="button"
+                  mat-mini-fab
+                  aria-label="Decrease quantity"
+                  (click)="changeQuantity(cart, -1)"
+                  [disabled]="
+                    ordering || updatingCartIds.has(cart.id ?? -1) || (cart.quantity ?? 1) <= 1
+                  "
+                >
+                  <mat-icon>remove</mat-icon>
+                </button>
+                <input
+                  #quantityInput
+                  type="number"
+                  class="quantity-value"
+                  name="cartQuantity"
+                  min="1"
+                  max="20"
+                  step="1"
+                  inputmode="numeric"
+                  [value]="cart.quantity ?? 1"
+                  (change)="changeQuantityFromInput(cart, quantityInput.value, quantityInput)"
+                  [disabled]="ordering || updatingCartIds.has(cart.id ?? -1)"
+                  aria-label="Quantity"
+                  [attr.aria-invalid]="quantityErrorCartId === cart.id ? 'true' : 'false'"
+                  [attr.aria-describedby]="
+                    quantityErrorCartId === cart.id ? 'cart-quantity-error' : null
+                  "
+                />
+                <button
+                  type="button"
+                  mat-mini-fab
+                  aria-label="Increase quantity"
+                  (click)="changeQuantity(cart, 1)"
+                  [disabled]="
+                    ordering || updatingCartIds.has(cart.id ?? -1) || (cart.quantity ?? 1) >= 20
+                  "
+                >
+                  <mat-icon>add</mat-icon>
+                </button>
+              </div>
+            </div>
+          </li>
         </ul>
       } @empty {
-        <p class="empty-cart">No items available in cart. <a routerLink="/">Continue Shopping</a></p>
+        <p class="empty-cart">
+          No items available in cart. <a routerLink="/">Continue Shopping</a>
+        </p>
       }
-    </div>
-    <div class="col-sm-4 summary">
+    </mat-card>
+    <mat-card class="col-sm-4 summary">
       @if (!showCheckout) {
         <h3>Summary</h3>
         <ul>
-          <li><span>Amount:</span><span>R{{ priceSummary.price }}</span></li>
-          <li><span>Tax:</span><span>R{{ priceSummary.tax }}</span></li>
-          <li><span>Delivery:</span><span>R{{ priceSummary.delivery }}</span></li>
-          <li><span>Discount:</span><span>R{{ priceSummary.discount }}</span></li>
+          <li>
+            <span>Amount:</span><span>R{{ priceSummary.price }}</span>
+          </li>
+          <li>
+            <span>Tax:</span><span>R{{ priceSummary.tax }}</span>
+          </li>
+          <li>
+            <span>Delivery:</span><span>R{{ priceSummary.delivery }}</span>
+          </li>
+          <li>
+            <span>Discount:</span><span>R{{ priceSummary.discount }}</span>
+          </li>
           <li>
             <span><h4>Total</h4></span>
-            <span><h4>R{{ priceSummary.total }}</h4></span>
+            <span
+              ><h4>R{{ priceSummary.total }}</h4></span
+            >
           </li>
         </ul>
         <button
           (click)="checkout()"
-          class="form-button max-width"
+          mat-flat-button color="primary"
+          class="max-width"
           [disabled]="!cartData?.length || updatingCartIds.size > 0"
         >
+          <mat-icon>shopping_cart_checkout</mat-icon>
           Checkout
         </button>
       } @else {
         <h3>Shipping Details</h3>
-        <p class="message-p">{{ orderMsg }} @if (orderMsg) { <a routerLink="/my-orders">View My Orders</a> }</p>
-        <form #orderData="ngForm" (ngSubmit)="orderNow(orderData.value)">
-          <input type="text" class="form-input max-width" name="email" placeholder="Email" ngModel required />
-          <input type="text" class="form-input max-width" name="address" placeholder="Address" ngModel required />
-          <input type="text" class="form-input max-width" name="contact" placeholder="Contact" ngModel required />
-          <p><b>Total: R{{ priceSummary.total }}</b></p>
+        <h6>Ensure all your details are filled in and correct to place the order</h6>
+        <p class="message-p">
+          {{ orderMsg }}
+          @if (orderMsg) {
+            <a routerLink="/my-orders">View My Orders</a>
+          }
+        </p>
+        <form #orderData="ngForm" class="common-form" (ngSubmit)="orderNow(orderData.value)">
+          <p class="error-p">{{ cartErrror }}</p>
+          <mat-form-field appearance="outline">
+            <mat-label>Email</mat-label>
+            <input matInput type="email" name="email" ngModel email #email="ngModel" required />
+          </mat-form-field>
+          @if (email.invalid && email.touched) {
+            <p class="error-p">Please enter valid email</p>
+          }
+          <mat-form-field appearance="outline">
+            <mat-label>Address</mat-label>
+            <textarea matInput name="address" rows="4" ngModel #address="ngModel" required></textarea>
+          </mat-form-field>
+          @if (address.invalid && address.touched) {
+            <p class="error-p">Please enter a valid address</p>
+          }
+          <mat-form-field appearance="outline">
+            <mat-label>Contact</mat-label>
+            <input matInput type="tel" name="contact" ngModel pattern="[+][0-9]+" #contact="ngModel" required />
+          </mat-form-field>
+          @if (contact.invalid && contact.touched) {
+            <p class="error-p">Enter + followed by digits only</p>
+          }
+          <p>
+            <b>Total: R{{ priceSummary.total }}</b>
+          </p>
           <p><b>Payment: Pay on delivery</b></p>
           <div class="checkout-actions">
-            <button type="button" class="form-button" (click)="showCheckout = false" [disabled]="ordering || !!orderMsg">Back</button>
-            <button class="form-button" [disabled]="ordering || !!orderMsg">
+            <button
+              type="button"
+              mat-stroked-button
+              (click)="showCheckout = false"
+              [disabled]="ordering || !!orderMsg"
+            >
+              <mat-icon>arrow_back</mat-icon>
+              Back
+            </button>
+            <button mat-flat-button color="primary" [disabled]="ordering || !!orderMsg || !orderData.valid">
+              <mat-icon>local_shipping</mat-icon>
               {{ ordering ? 'Placing Order...' : 'Order Now' }}
             </button>
           </div>
         </form>
       }
-    </div>
+    </mat-card>
   </div>
 </div>

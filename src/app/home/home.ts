@@ -4,9 +4,12 @@ import { RouterLink } from '@angular/router';
 import { NgbCarouselModule } from '@ng-bootstrap/ng-bootstrap';
 import { cart, product } from '../data-types';
 import { ProductService } from '../services/product.service';
+import { MatCardModule } from '@angular/material/card';
+import { MatButtonModule } from '@angular/material/button';
+import { MatIconModule } from '@angular/material/icon';
 
 @Component({
-  imports: [NgbCarouselModule, RouterLink],
+  imports: [NgbCarouselModule, RouterLink, MatCardModule, MatButtonModule, MatIconModule],
   selector: 'app-home',
   styleUrl: './home.css',
   templateUrl: './home.html',

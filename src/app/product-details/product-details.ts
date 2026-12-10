@@ -4,9 +4,13 @@ import { ActivatedRoute } from '@angular/router';
 import { cart, product } from '../data-types';
 import { ProductService } from '../services/product.service';
 import { EMPTY, catchError, distinctUntilChanged, map, switchMap } from 'rxjs';
+import { MatCardModule } from '@angular/material/card';
+import { MatButtonModule } from '@angular/material/button';
+import { MatIconModule } from '@angular/material/icon';
+import { MatDividerModule } from '@angular/material/divider';
 
 @Component({
-  imports: [],
+  imports: [MatCardModule, MatButtonModule, MatIconModule, MatDividerModule],
   selector: 'app-product-details',
   styleUrl: './product-details.css',
   templateUrl: './product-details.html',
@@ -15,6 +19,7 @@ export class ProductDetailsComponent implements OnInit {
   productData: undefined | product;
   errorMessage?: string;
   productQuantity: number = 1;
+  quantityError: string | undefined;
   removeFromCart = false;
   cartData: undefined | product | cart;
   private currentProductId: string | undefined;
@@ -49,6 +54,7 @@ export class ProductDetailsComponent implements OnInit {
           this.cartData = undefined;
           this.removeFromCart = false;
           this.errorMessage = undefined;
+          this.quantityError = undefined;
 
           if (!productId) {
             this.errorMessage = 'Product not found.';
@@ -90,9 +96,33 @@ export class ProductDetailsComponent implements OnInit {
   handleQuantity(val: string) {
     if (this.productQuantity < 20 && val === 'plus') {
       this.productQuantity += 1;
+      this.quantityError = undefined;
     } else if (this.productQuantity > 1 && val === 'min') {
       this.productQuantity -= 1;
+      this.quantityError = undefined;
     }
+  }
+
+  changeQuantityFromInput(value: string, input: HTMLInputElement) {
+    const oldQuantity = this.productQuantity;
+    const trimmedValue = value.trim();
+    const quantity = Number(trimmedValue);
+
+    if (
+      !trimmedValue ||
+      !/^\d+$/.test(trimmedValue) ||
+      !Number.isInteger(quantity) ||
+      quantity < 1 ||
+      quantity > 20
+    ) {
+      this.quantityError = 'Enter a whole number from 1 to 20.';
+      input.value = String(oldQuantity);
+      this.cdr.detectChanges();
+      return;
+    }
+
+    this.quantityError = undefined;
+    this.productQuantity = quantity;
   }
 
   addToCart() {

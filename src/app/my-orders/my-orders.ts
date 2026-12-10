@@ -2,9 +2,12 @@ import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { order } from '../data-types';
 import { ProductService } from '../services/product.service';
+import { MatCardModule } from '@angular/material/card';
+import { MatButtonModule } from '@angular/material/button';
+import { MatIconModule } from '@angular/material/icon';
 
 @Component({
-  imports: [RouterLink],
+  imports: [RouterLink, MatCardModule, MatButtonModule, MatIconModule],
   selector: 'app-my-oders',
   styleUrl: './my-orders.css',
   templateUrl: './my-orders.html',
@@ -12,6 +15,7 @@ import { ProductService } from '../services/product.service';
 export class MyOrdersComponent implements OnInit {
   orderData: order[] | undefined;
   selectedOrder: order | undefined;
+  selectedItem: NonNullable<order['items']>[number] | undefined;
   cancelMsg = false;
 
   constructor(
@@ -25,10 +29,16 @@ export class MyOrdersComponent implements OnInit {
 
   viewOrder(order: order) {
     this.selectedOrder = order;
+    this.selectedItem = undefined;
   }
 
   closeModal() {
     this.selectedOrder = undefined;
+    this.selectedItem = undefined;
+  }
+
+  viewItem(item: NonNullable<order['items']>[number]) {
+    this.selectedItem = item;
   }
 
   cancelOrder(orderId: number | undefined) {

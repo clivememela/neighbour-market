@@ -20,6 +20,15 @@ table th {
   min-width: 160px;
   text-align: center;
 }
+.seller-table-wrapper {
+  overflow-x: auto;
+  width: 100%;
+}
+.product-list mat-card {
+  max-width: 1100px;
+  margin: 20px auto;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+}
 
 .adjust-update-link {
   margin-left: 10px;

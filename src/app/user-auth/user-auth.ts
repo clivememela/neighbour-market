@@ -3,9 +3,14 @@ import { FormsModule } from '@angular/forms';
 import { cart, login, product, signUp } from '../data-types';
 import { ProductService } from '../services/product.service';
 import { UserService } from '../services/user.service';
+import { MatCardModule } from '@angular/material/card';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatInputModule } from '@angular/material/input';
+import { MatButtonModule } from '@angular/material/button';
+import { MatIconModule } from '@angular/material/icon';
 
 @Component({
-  imports: [FormsModule],
+  imports: [FormsModule, MatCardModule, MatFormFieldModule, MatInputModule, MatButtonModule, MatIconModule],
   selector: 'app-user-auth',
   styleUrl: './user-auth.css',
   templateUrl: './user-auth.html',

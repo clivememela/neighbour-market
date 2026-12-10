@@ -1,71 +1,22 @@
 <div class="add-product">
-  <div class="add-product-header">
-    <h2>Add New Product</h2>
-  </div>
-  <form #addProduct="ngForm" (ngSubmit)="submit(addProduct.value)" class="common-form" novalidate>
-    <input
-      class="form-input"
-      type="text"
-      id="name"
-      name="name"
-      placeholder="Enter product name"
-      required
-      ngModel
-      #nameField="ngModel"
-    />
-    <input
-      class="form-input"
-      type="text"
-      id="name"
-      name="price"
-      placeholder="Enter product price"
-      required
-      ngModel
-      #nameField="ngModel"
-    />
-    <input
-      class="form-input"
-      type="text"
-      id="name"
-      name="category"
-      placeholder="Enter category name"
-      required
-      ngModel
-      #nameField="ngModel"
-    />
-    <input
-      class="form-input"
-      type="text"
-      id="name"
-      name="color"
-      placeholder="Enter product color"
-      required
-      ngModel
-      #nameField="ngModel"
-    />
-    <textarea
-      class="form-input"
-      type="text"
-      id="name"
-      name="description"
-      placeholder="Enter product description"
-      required
-      ngModel
-      #nameField="ngModel"
-    ></textarea>
-    <input
-      class="form-input"
-      type="string"
-      id="name"
-      name="imageUrl"
-      placeholder="Enter product imgage url"
-      required
-      ngModel
-      #nameField="ngModel"
-    />
-    <button class="form-button" type="submit">Add product</button>
+  <mat-card class="product-form-card">
+    <mat-card-header><mat-card-title>Add New Product</mat-card-title></mat-card-header>
+    <mat-card-content>
+      <form #addProduct="ngForm" (ngSubmit)="submit(addProduct.value)" class="common-form" novalidate>
+        <mat-form-field appearance="outline"><mat-label>Product name</mat-label><input matInput name="name" required ngModel /></mat-form-field>
+        <mat-form-field appearance="outline"><mat-label>Price</mat-label><input matInput type="number" name="price" required ngModel /></mat-form-field>
+        <mat-form-field appearance="outline"><mat-label>Category</mat-label><input matInput name="category" required ngModel /></mat-form-field>
+        <mat-form-field appearance="outline"><mat-label>Color</mat-label><input matInput name="color" required ngModel /></mat-form-field>
+        <mat-form-field appearance="outline"><mat-label>Description</mat-label><textarea matInput name="description" rows="4" required ngModel></textarea></mat-form-field>
+        <mat-form-field appearance="outline"><mat-label>Image URL</mat-label><input matInput name="imageUrl" required ngModel /></mat-form-field>
+        <button mat-flat-button color="primary" type="submit" [disabled]="addProduct.invalid">
+          <mat-icon>add_circle</mat-icon>
+          Add product
+        </button>
+      </form>
+    </mat-card-content>
     <p class="message-p" [style.color]="messageSuccess ? 'green' : 'red'">
       {{ addProductMessage }}
     </p>
-  </form>
+  </mat-card>
 </div>

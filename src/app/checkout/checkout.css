@@ -10,3 +10,12 @@
     margin-bottom: 15px;
     color: blue;
 }
+.checkout mat-card {
+  padding: 16px;
+  margin-bottom: 16px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+}
+.checkout mat-form-field,
+.checkout .common-form {
+  width: 100%;
+}

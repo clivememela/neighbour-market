@@ -1,41 +1,29 @@
 <div class="checkout">
   <h1>Checkout</h1>
   <div class="row">
-    <div class="col-sm-7">
-      <h3>Add shipping your address</h3>
+    <mat-card class="col-sm-7">
+      <mat-card-header><mat-card-title>Shipping Address</mat-card-title></mat-card-header>
+      <mat-card-content>
       <p class="message-p">{{ orderMsg }}</p>
       @if (!orderMsg) {
         <form #orderData="ngForm" class="common-form" (ngSubmit)="orderNow(orderData.value)">
-          <input
-            type="text"
-            class="form-input"
-            name="email"
-            placeholder="Enter User Email"
-            ngModel
-          />
-          <input
-            type="text"
-            class="form-input"
-            name="address"
-            placeholder="Enter User Address"
-            ngModel
-          />
-          <input
-            type="text"
-            class="form-input"
-            name="contact"
-            placeholder="Enter contact details"
-            ngModel
-          />
-          <button class="form-button" [disabled]="ordering">
+          <mat-form-field appearance="outline"><mat-label>Email</mat-label><input matInput type="email" name="email" ngModel required /></mat-form-field>
+          <mat-form-field appearance="outline"><mat-label>Address</mat-label><textarea matInput name="address" rows="3" ngModel required></textarea></mat-form-field>
+          <mat-form-field appearance="outline"><mat-label>Contact</mat-label><input matInput name="contact" ngModel required /></mat-form-field>
+          <button mat-flat-button color="primary" [disabled]="ordering || orderData.invalid">
+            <mat-icon>local_shipping</mat-icon>
             {{ ordering ? 'Placing Order...' : 'Order Now' }}
           </button>
         </form>
       }
-    </div>
-    <div class="col-sm-5">
-      <h3>Total Amount: {{ totalPrice }}</h3>
-      <h4>Payment Method : <b>Pay on delivery</b></h4>
-    </div>
+      </mat-card-content>
+    </mat-card>
+    <mat-card class="col-sm-5">
+      <mat-card-header><mat-card-title>Order Summary</mat-card-title></mat-card-header>
+      <mat-card-content>
+        <h3>Total Amount: R{{ totalPrice }}</h3>
+        <p><b>Payment:</b> Pay on delivery</p>
+      </mat-card-content>
+    </mat-card>
   </div>
 </div>

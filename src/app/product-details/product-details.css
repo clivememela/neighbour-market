@@ -4,6 +4,40 @@
   gap: 2rem;
   padding: 1rem;
 }
+.product-detail-card {
+  width: 100%;
+  display: grid;
+  grid-template-columns: minmax(280px, 45%) 1fr;
+  padding: 20px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+}
+.product-detail-image {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.product-detail-image img {
+  width: 100%;
+  max-height: 420px;
+  object-fit: contain;
+}
+.detail-actions {
+  grid-column: 2;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.color-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.description {
+  margin-top: 12px;
+  line-height: 1.6;
+}
 
 .product-details img {
   width: min(40%, 400px);
@@ -31,20 +65,17 @@
   .product-details {
     flex-direction: column;
   }
-
-  .product-details img {
+  .product-detail-card {
+    display: block;
+  }
+  .detail-actions {
     width: 100%;
+  }
+  .product-detail-image img {
+    max-height: 300px;
   }
 }
 
 .quantity-group {
   margin-top: 20px;
-}
-
-.quantity-group button {
-  padding: 10px;
-}
-.quantity-group input {
-  padding: 10px;
-  width: 50px;
 }

@@ -4,7 +4,13 @@
       <ng-template ngbSlide>
         <div class="picsum-img-wrapper">
           <a routerLink="/details/{{ item.id }}">
-            <img class="product-header-image" [src]="item.imageUrl" [alt]="item.name" width="1200" height="600" />
+            <img
+              class="product-header-image"
+              [src]="item.imageUrl"
+              [alt]="item.name"
+              width="1200"
+              height="600"
+            />
           </a>
         </div>
         <div class="carousel-caption">
@@ -16,31 +22,36 @@
   </ngb-carousel>
 }
 <div class="product-list-wrapper">
-  <h3>Trending Products</h3>
-  <div class="row">
+  <h2>Trending Products</h2>
+  <div class="product-grid">
     @for (item of trendingProducts; track item.id) {
-      <div class="col-sm-3">
-        <div class="product-item">
-          <img [src]="item.imageUrl" [alt]="item.name" width="400" height="300" />
-          <div class="product-details">
-            <h6 class="name-head">{{ item.name }}</h6>
-            <div class="product-price">
-              <h6>Price: R{{ item.price }}</h6>
-            </div>
-            <div class="product-color">
-              <h6>Color:{{ item.color }}</h6>
-            </div>
-          </div>
-          <div class="product-footer">
-            <a routerLink="/details/{{ item.id }}">View Details</a>
-            @if (isInCart(item.id)) {
-              <a (click)="removeFromCart(item)">Remove from Cart</a>
-            } @else {
-              <a (click)="addToCart(item)">Add to Cart</a>
-            }
-          </div>
-        </div>
-      </div>
+      <mat-card class="product-item">
+        <a class="product-image-link" routerLink="/details/{{ item.id }}">
+          <img mat-card-image [src]="item.imageUrl" [alt]="item.name" />
+        </a>
+        <mat-card-content class="product-details">
+          <h3 class="name-head">{{ item.name }}</h3>
+          <p class="product-price">Price: R{{ item.price }}</p>
+          <p class="product-color">Color: {{ item.color }}</p>
+        </mat-card-content>
+        <mat-card-actions class="product-footer">
+          <button mat-button color="primary" routerLink="/details/{{ item.id }}">
+            <mat-icon>visibility</mat-icon>
+            View Details
+          </button>
+          @if (isInCart(item.id)) {
+            <button mat-flat-button color="primary" (click)="removeFromCart(item)">
+              <mat-icon>remove_shopping_cart</mat-icon>
+              Remove
+            </button>
+          } @else {
+            <button mat-flat-button color="primary" (click)="addToCart(item)">
+              <mat-icon>add_shopping_cart</mat-icon>
+              Add
+            </button>
+          }
+        </mat-card-actions>
+      </mat-card>
     }
   </div>
 </div>

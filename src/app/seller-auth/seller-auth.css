@@ -2,6 +2,23 @@ h1, .seller-auth-center {
   text-align: center;
   color: blue;
 }
+.seller-auth {
+  min-height: 560px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px 0 100px;
+}
+.seller-auth-card {
+  width: 440px;
+  max-width: 92vw;
+  padding: 24px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+}
+.seller-auth-card .common-form,
+.seller-auth-card mat-form-field {
+  width: 100%;
+}
 
 h1, .seller-center {
   text-align: center;

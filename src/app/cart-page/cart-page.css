@@ -11,15 +11,64 @@
   width: 100px;
   object-fit: contain;
 }
+.image-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+.price-quantity-item {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+  margin-left: auto;
+}
+.item-price {
+  white-space: nowrap;
+}
+.quantity-item {
+  width: 100%;
+}
 .details ul {
   padding: 0;
   margin: 0;
   list-style-type: none;
   display: flex;
+  flex-wrap: wrap;
+  align-items: center;
   justify-content: space-between;
+  gap: 12px;
   border: 1px solid #ddd;
   padding: 15px;
   margin-bottom: 15px;
+}
+.details,
+.summary {
+  padding: 16px;
+  border-radius: 12px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+}
+.common-form mat-form-field {
+  width: 100%;
+}
+.summary .common-form {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+.summary .common-form mat-form-field {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+.summary .checkout-actions {
+  flex-wrap: wrap;
+}
+.details ul > li {
+  min-width: 0;
 }
 .summary h3 {
   text-align: center;
@@ -40,31 +89,35 @@
   text-align: center;
   margin-top: 20px;
 }
-.quantity-control {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-.quantity-control button {
-  min-width: 32px;
-  min-height: 32px;
-  cursor: pointer;
-}
-.quantity-control button:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
-}
 .quantity-error {
   color: red;
-}
-.form-button:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
 }
 .checkout-actions {
   display: flex;
   gap: 10px;
   margin-top: 10px;
+}
+.address-input {
+  box-sizing: border-box;
+  height: auto;
+  min-height: 100px;
+  padding: 10px 15px;
+  resize: vertical;
+  font: inherit;
+}
+@media (max-width: 575px) {
+  .details ul {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+  .details ul > .price-quantity-item {
+    width: 100%;
+    align-items: flex-end;
+    grid-column: 1 / -1;
+  }
+  .quantity-group {
+    width: 100%;
+  }
 }
 .form-input.max-width {
   width: 100%;

@@ -5,9 +5,15 @@ import { cart, priceSummary } from '../data-types';
 import { ProductService } from '../services/product.service';
 import { Router } from '@angular/router';
 import { filter, take } from 'rxjs';
+import { MatCardModule } from '@angular/material/card';
+import { MatButtonModule } from '@angular/material/button';
+import { MatIconModule } from '@angular/material/icon';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatInputModule } from '@angular/material/input';
+import { MatDividerModule } from '@angular/material/divider';
 
 @Component({
-  imports: [RouterLink, FormsModule],
+  imports: [RouterLink, FormsModule, MatCardModule, MatButtonModule, MatIconModule, MatFormFieldModule, MatInputModule, MatDividerModule],
   selector: 'app-cart-page',
   styleUrl: './cart-page.css',
   templateUrl: './cart-page.html',
@@ -18,8 +24,11 @@ export class CartPageComponent implements OnInit {
   showCheckout = false;
   ordering = false;
   orderMsg: string | undefined;
+  cartError: string | undefined;
   quantityError: string | undefined;
+  quantityErrorCartId: number | undefined;
   updatingCartIds = new Set<number>();
+  cartErrror:String='';
 
   constructor(
     private product: ProductService,
@@ -36,17 +45,24 @@ export class CartPageComponent implements OnInit {
     const userId = JSON.parse(userStore).id;
     this.product.getCartList(userId);
     this.product.cartData.subscribe((result) => {
-      if (!result.length) return;
       this.updateCartSummary(result as unknown as cart[]);
     });
   }
 
   removeToCart(cartId: number | undefined) {
-    cartId && this.cartData &&
-      this.product.removeToCart(cartId).subscribe(() => {
+    if (cartId === undefined || !this.cartData?.some((item) => item.id === cartId)) return;
+
+    this.cartError = undefined;
+    this.product.removeToCart(cartId).subscribe({
+      next: () => {
         const userStore = localStorage.getItem('user');
         if (userStore) this.product.getCartList(JSON.parse(userStore).id);
-      });
+      },
+      error: () => {
+        this.cartError = 'Unable to remove item from cart. Please try again.';
+        this.cdr.detectChanges();
+      },
+    });
   }
 
   changeQuantity(item: cart, change: -1 | 1) {
@@ -63,6 +79,7 @@ export class CartPageComponent implements OnInit {
     }
 
     this.quantityError = undefined;
+    this.quantityErrorCartId = undefined;
     this.updatingCartIds.add(cartId);
     this.product.updateCartQuantity(cartId, quantity).subscribe({
       next: () => {
@@ -75,6 +92,60 @@ export class CartPageComponent implements OnInit {
       error: () => {
         this.updatingCartIds.delete(cartId);
         this.quantityError = 'Unable to update quantity. Please try again.';
+        this.quantityErrorCartId = cartId;
+        this.cdr.detectChanges();
+      },
+    });
+  }
+
+  changeQuantityFromInput(item: cart, value: string, input: HTMLInputElement) {
+    const cartId = item.id;
+    const oldQuantity = item.quantity ?? 1;
+    const trimmedValue = value.trim();
+    const quantity = Number(trimmedValue);
+
+    if (
+      cartId === undefined ||
+      this.ordering ||
+      this.updatingCartIds.has(cartId)
+    ) {
+      input.value = String(oldQuantity);
+      this.quantityError = 'Unable to update quantity. Please try again.';
+      this.quantityErrorCartId = cartId;
+      this.cdr.detectChanges();
+      return;
+    }
+
+    if (
+      !trimmedValue ||
+      !/^\d+$/.test(trimmedValue) ||
+      !Number.isInteger(quantity) ||
+      quantity < 1 ||
+      quantity > 20
+    ) {
+      this.quantityError = 'Enter a whole number from 1 to 20.';
+      this.quantityErrorCartId = cartId;
+      input.value = String(oldQuantity);
+      this.cdr.detectChanges();
+      return;
+    }
+
+    this.quantityError = undefined;
+    this.quantityErrorCartId = undefined;
+    this.updatingCartIds.add(cartId);
+    this.product.updateCartQuantity(cartId, quantity).subscribe({
+      next: () => {
+        this.updatingCartIds.delete(cartId);
+        const updatedCart = (this.cartData ?? []).map((cartItem) =>
+          cartItem.id === cartId ? { ...cartItem, quantity } : cartItem,
+        );
+        this.product.cartData.next(updatedCart);
+      },
+      error: () => {
+        this.updatingCartIds.delete(cartId);
+        input.value = String(oldQuantity);
+        this.quantityError = 'Unable to update quantity. Please try again.';
+        this.quantityErrorCartId = cartId;
         this.cdr.detectChanges();
       },
     });
@@ -82,6 +153,12 @@ export class CartPageComponent implements OnInit {
 
   private updateCartSummary(items: cart[]) {
     this.cartData = items;
+    if (!items.length) {
+      this.priceSummary = { price: 0, discount: 0, tax: 0, delivery: 0, total: 0 };
+      this.cdr.detectChanges();
+      return;
+    }
+
     const price = items.reduce(
       (total, item) => total + Number(item.price) * (item.quantity ?? 1),
       0,
@@ -105,13 +182,14 @@ export class CartPageComponent implements OnInit {
 
     this.ordering = true;
     const userId = JSON.parse(userStore).id;
-    const items = this.cartData?.map((item) => ({
+    let items = this.cartData?.map((item) => ({
       name: item.name,
       price: item.price,
       quantity: item.quantity,
       imageUrl: item.imageUrl,
+      description: item.description,
     }));
-    const orderData = {
+    let orderData = {
       ...data,
       totalPrice: this.priceSummary.total,
       userId,
@@ -121,14 +199,19 @@ export class CartPageComponent implements OnInit {
 
     this.product.orderNow(orderData).subscribe((result) => {
       if (result) {
+        this.cartErrror='';
         this.cartData?.forEach((item) => {
           item.id && this.product.removeToCart(item.id).subscribe();
         });
         this.product.cartData.next([]);
         this.orderMsg = 'Your order has been placed!';
         this.cdr.detectChanges();
+      } else {
+        this.cartErrror='Failed to place order. Please check fields and try again.';
+        this.cdr.detectChanges();
       }
       this.ordering = false;
+      this.cdr.detectChanges();
     });
   }
 }

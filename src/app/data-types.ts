@@ -47,5 +47,5 @@ export interface order {
   totalPrice:number,
   userId:string,
   id:number|undefined,
-  items?: { name: string, price: number, quantity: number | undefined, imageUrl: string }[]
+  items?: { name: string, description: string, price: number, quantity: number | undefined, imageUrl: string }[]
 }

@@ -3,9 +3,14 @@ import { FormsModule, NgForm } from '@angular/forms';
 import { SellerService } from '../services/seller.service';
 import { login, signUp } from '../data-types';
 import { Router } from '@angular/router';
+import { MatCardModule } from '@angular/material/card';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatInputModule } from '@angular/material/input';
+import { MatButtonModule } from '@angular/material/button';
+import { MatIconModule } from '@angular/material/icon';
 
 @Component({
-  imports: [FormsModule],
+  imports: [FormsModule, MatCardModule, MatFormFieldModule, MatInputModule, MatButtonModule, MatIconModule],
   selector: 'app-seller-auth',
   styleUrl: './seller-auth.css',
   templateUrl: './seller-auth.html',

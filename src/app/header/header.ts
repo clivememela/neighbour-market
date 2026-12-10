@@ -4,10 +4,22 @@ import { RouterLink, Router } from '@angular/router';
 import { product } from '../data-types';
 import { ProductService } from '../services/product.service';
 import { UserService } from '../services/user.service';
+import { MatToolbarModule } from '@angular/material/toolbar';
+import { MatButtonModule } from '@angular/material/button';
+import { MatIconModule } from '@angular/material/icon';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatInputModule } from '@angular/material/input';
 
 @Component({
   standalone: true,
-  imports: [RouterLink],
+  imports: [
+    RouterLink,
+    MatToolbarModule,
+    MatButtonModule,
+    MatIconModule,
+    MatFormFieldModule,
+    MatInputModule,
+  ],
   selector: 'app-header',
   styleUrl: './header.css',
   templateUrl: './header.html',

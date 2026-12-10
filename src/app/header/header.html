@@ -1,16 +1,19 @@
-<nav class="nav">
-  <h1><a routerLink="">E-Commerce</a></h1>
+<mat-toolbar class="nav" role="navigation" aria-label="Main navigation">
+  <h1 class="brand"><a routerLink="">E-Commerce</a></h1>
   @if (menuType !== 'seller') {
     <div class="nav-search">
       <div class="search-field">
-        <input
-          type="text"
-          #searchInput
-          (keyup)="searchProduct($event)"
-          (keyup.enter)="submitSearch(searchInput.value)"
-          (blur)="hideSearchAfterBlur()"
-          placeholder="Search for products..."
-        />
+        <mat-form-field class="search-form-field" appearance="outline" subscriptSizing="dynamic">
+          <mat-label>Search for products</mat-label>
+          <input
+            matInput
+            type="text"
+            #searchInput
+            (keyup)="searchProduct($event)"
+            (keyup.enter)="submitSearch(searchInput.value)"
+            (blur)="hideSearchAfterBlur()"
+          />
+        </mat-form-field>
         @if (searchResult?.length) {
           <ul class="suggested-search">
             @for (item of searchResult; track item.id) {
@@ -21,41 +24,49 @@
           </ul>
         }
       </div>
-      <button type="button" (click)="submitSearch(searchInput.value)">Search</button>
+      <button
+        mat-flat-button
+        class="search-button"
+        type="button"
+        (click)="submitSearch(searchInput.value)"
+      >
+        <mat-icon>search</mat-icon>
+        Search
+      </button>
     </div>
   }
   @switch (menuType) {
     @case ('default') {
       <ul class="nav-links nav-links-default">
-        <li><a routerLink="">Home</a></li>
-        <li><a routerLink="seller-auth">Seller</a></li>
+        <li><a mat-button routerLink=""><mat-icon>home</mat-icon>Home</a></li>
+        <li><a mat-button routerLink="seller-auth"><mat-icon>storefront</mat-icon>Seller</a></li>
         <li>
-          <a href="#">Cart({{ cartItems }})</a>
+          <a mat-button routerLink="cart-page"><mat-icon>shopping_cart</mat-icon>Cart({{ cartItems }})</a>
         </li>
-        <li><a routerLink="user-auth">Login or Sign-up</a></li>
+        <li><a mat-button routerLink="user-auth"><mat-icon>login</mat-icon>Login or Sign-up</a></li>
       </ul>
     }
     @case ('seller') {
       <ul class="nav-links nav-links-seller">
-        <li><a routerLink="seller-home">List</a></li>
-        <li><a routerLink="seller-add-product">Add Product</a></li>
+        <li><a mat-button routerLink="seller-home"><mat-icon>inventory_2</mat-icon>List</a></li>
+        <li><a mat-button routerLink="seller-add-product"><mat-icon>add_box</mat-icon>Add Product</a></li>
         <li>
-          <a href="#" style="text-transform: capitalize">{{ sellerName }} | titlecase</a>
+          <a mat-button style="text-transform: capitalize"><mat-icon>account_circle</mat-icon>{{ sellerName }}</a>
         </li>
-        <li><a (click)="logout()">Logout</a></li>
+        <li><a mat-button (click)="logout()"><mat-icon>logout</mat-icon>Logout</a></li>
       </ul>
     }
     @case ('user') {
       <ul class="nav-links nav-links-user">
-        <li><a routerLink="my-orders">My Orders</a></li>
+        <li><a mat-button routerLink="my-orders"><mat-icon>receipt_long</mat-icon>My Orders</a></li>
         <li>
-          <a href="#" style="text-transform: capitalize">{{ userName }}</a>
+          <a mat-button style="text-transform: capitalize"><mat-icon>account_circle</mat-icon>{{ userName }}</a>
         </li>
         <li>
-          <a routerLink="cart-page">Cart({{ cartItems }})</a>
+          <a mat-button routerLink="cart-page"><mat-icon>shopping_cart</mat-icon>Cart({{ cartItems }})</a>
         </li>
-        <li><a (click)="userLogout()">Logout</a></li>
+        <li><a mat-button (click)="userLogout()"><mat-icon>logout</mat-icon>Logout</a></li>
       </ul>
     }
   }
-</nav>
+</mat-toolbar>

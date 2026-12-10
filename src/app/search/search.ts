@@ -3,9 +3,13 @@ import { product } from '../data-types';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { ProductService } from '../services/product.service';
 import { catchError, distinctUntilChanged, map, of, switchMap } from 'rxjs';
+import { MatCardModule } from '@angular/material/card';
+import { MatButtonModule } from '@angular/material/button';
+import { MatIconModule } from '@angular/material/icon';
+import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 
 @Component({
-  imports: [RouterLink],
+  imports: [RouterLink, MatCardModule, MatButtonModule, MatIconModule, MatProgressSpinnerModule],
   selector: 'app-search',
   styleUrl: './search.css',
   templateUrl: './search.html',

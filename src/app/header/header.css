@@ -2,12 +2,20 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
+  min-height: 64px;
+  height: auto;
+  padding: 8px 5%;
+  background: #fff;
+  color: blue;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+  z-index: 100;
 }
 
-.nav h1 {
+.nav .brand {
   color: blue;
   margin: 0;
   font-size: 30px;
+  white-space: nowrap;
 }
 
 .nav .nav-search {
@@ -25,25 +33,18 @@
   min-width: 0;
 }
 
-.nav .nav-search input {
-  display: block;
+.nav .nav-search .search-form-field {
   width: 100%;
-  box-sizing: border-box;
-  color: blue;
-  border: 1px solid blue;
-  height: 26px;
-  border-radius: 5px;
+  --mat-form-field-outlined-container-shape: var(--app-control-radius);
 }
 
-.nav .nav-search button {
+.nav .nav-search .search-button {
   margin-left: 8px;
-  background-color: blue;
-  color: white;
-  border: 1px solid blue;
-  height: 30px;
-  width: 80px;
-  cursor: pointer;
-  border-radius: 5px;
+  height: 40px;
+  background: blue;
+  color: #fff;
+  border-radius: 12px !important;
+  overflow: hidden;
 }
 
 .nav ul {
@@ -54,7 +55,7 @@
 }
 
 .nav ul li {
-  padding-left: 15px;
+  padding-left: 4px;
 }
 
 .nav ul li a {
@@ -73,12 +74,12 @@
     cursor: pointer;
 }
 
-h1 a{
+.brand a {
   color: blue;
   text-decoration: none;
 }
 
-h1 a:hover {
+.brand a:hover {
   text-decoration: underline;
 }
 
@@ -114,9 +115,10 @@ h1 a:hover {
     flex-wrap: wrap;
     align-items: center;
     row-gap: 6px;
+    padding: 8px 3%;
   }
 
-  .nav h1 {
+  .nav .brand {
     flex: 0 0 100%;
     font-size: 18px;
     white-space: nowrap;
