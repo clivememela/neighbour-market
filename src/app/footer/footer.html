@@ -1,14 +1,49 @@
 <mat-toolbar class="footer" role="contentinfo">
   <ul>
-    <li><a mat-button href=""><mat-icon>storefront</mat-icon>Become a Seller</a></li>
-    <li><a mat-button href=""><mat-icon>policy</mat-icon>Policies</a></li>
-    <li><a mat-button href=""><mat-icon>description</mat-icon>Terms and Conditions</a></li>
-    <li><a mat-button href=""><mat-icon>support_agent</mat-icon>Help Center</a></li>
-    <li><a mat-button href=""><mat-icon>article</mat-icon>News</a></li>
-    <li><a mat-button href=""><mat-icon>share</mat-icon>Facebook</a></li>
-    <li><a mat-button href=""><mat-icon>play_circle</mat-icon>Youtube</a></li>
-    <li><a mat-button href=""><mat-icon>account_tree</mat-icon>Sitemap</a></li>
-    <li><a mat-button href=""><mat-icon>help_outline</mat-icon>FAQ</a></li>
+    <li>
+      <a mat-button routerLink="/auth" [queryParams]="{ role: 'seller', mode: 'signup' }">
+        <mat-icon>storefront</mat-icon>Become a Seller
+      </a>
+    </li>
+    <li><a mat-button routerLink="/pages/policies"><mat-icon>policy</mat-icon>Policies</a></li>
+    <li>
+      <a mat-button routerLink="/pages/terms-and-conditions">
+        <mat-icon>description</mat-icon>Terms and Conditions
+      </a>
+    </li>
+    <li><a mat-button routerLink="/pages/help-center"><mat-icon>support_agent</mat-icon>Help Center</a></li>
+    <li>
+      <a
+        mat-button
+        href="https://news.google.com/search?q=E-Commerce%20Angular%20project"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <mat-icon>article</mat-icon>News
+      </a>
+    </li>
+    <li>
+      <a
+        mat-button
+        href="https://www.facebook.com/search/top?q=E-Commerce%20Angular%20project"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <mat-icon>share</mat-icon>Facebook
+      </a>
+    </li>
+    <li>
+      <a
+        mat-button
+        href="https://www.youtube.com/results?search_query=E-Commerce%20Angular%20project"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <mat-icon>play_circle</mat-icon>Youtube
+      </a>
+    </li>
+    <li><a mat-button routerLink="/pages/sitemap"><mat-icon>account_tree</mat-icon>Sitemap</a></li>
+    <li><a mat-button routerLink="/pages/faq"><mat-icon>help_outline</mat-icon>FAQ</a></li>
   </ul>
   <p>© 2026 E-Commerce Project by Titan Dynamix Inc</p>
 </mat-toolbar>

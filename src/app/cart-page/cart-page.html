@@ -11,7 +11,15 @@
       @for (cart of cartData; track cart.id) {
         <ul>
           <li class="image-item">
-            <img [src]="cart.imageUrl" [alt]="cart.name" />
+            <button
+              type="button"
+              class="item-image-button"
+              (click)="viewItemDetails(cart)"
+              [attr.aria-label]="'View full details for ' + cart.name"
+            >
+              <mat-icon class="item-view-icon" aria-hidden="true">zoom_in</mat-icon>
+              <img [src]="cart.imageUrl" [alt]="cart.name" />
+            </button>
             <button mat-stroked-button color="warn"
               (click)="removeToCart(cart.id)"
               [disabled]="ordering || updatingCartIds.has(cart.id ?? -1)"
@@ -21,10 +29,18 @@
             </button>
           </li>
           <li>
-            <span>{{ cart.name }}</span>
+            <button
+              type="button"
+              mat-button
+              class="cart-item-name"
+              (click)="viewItemDetails(cart)"
+            >
+              {{ cart.name }}
+            </button>
           </li>
           <li class="price-quantity-item">
             <span class="item-price">Price: R{{ cart.price }}</span>
+            <span class="item-subtotal">Subtotal: R{{ cart.price * (cart.quantity ?? 1) }}</span>
             <div class="quantity-item">
               <div class="quantity-group">
                 <span>Quantity:</span>
@@ -70,6 +86,41 @@
                 </button>
               </div>
             </div>
+
+            @if (selectedCartItem) {
+              <div class="cart-item-overlay" (click)="closeItemDetails()">
+                <mat-card
+                  class="cart-item-modal"
+                  role="dialog"
+                  aria-modal="true"
+                  aria-labelledby="cart-item-dialog-title"
+                  (click)="$event.stopPropagation()"
+                >
+                  <div class="cart-item-modal-header">
+                    <h2 id="cart-item-dialog-title">Product Details</h2>
+                    <button
+                      type="button"
+                      mat-icon-button
+                      class="cart-item-modal-close"
+                      aria-label="Close product details"
+                      (click)="closeItemDetails()"
+                    >
+                      <mat-icon>close</mat-icon>
+                    </button>
+                  </div>
+                  <img class="cart-item-modal-image" [src]="selectedCartItem.imageUrl" [alt]="selectedCartItem.name" />
+                  <div class="cart-item-modal-details">
+                    <h3>{{ selectedCartItem.name }}</h3>
+                    <p><b>Description:</b> {{ selectedCartItem.description || 'No description available.' }}</p>
+                    <p><b>Category:</b> {{ selectedCartItem.category }}</p>
+                    <p><b>Color:</b> {{ selectedCartItem.color }}</p>
+                    <p><b>Price:</b> R{{ selectedCartItem.price }}</p>
+                    <p><b>Quantity:</b> {{ selectedCartItem.quantity ?? 1 }}</p>
+                    <p><b>Subtotal:</b> R{{ selectedCartItem.price * (selectedCartItem.quantity ?? 1) }}</p>
+                  </div>
+                </mat-card>
+              </div>
+            }
           </li>
         </ul>
       } @empty {

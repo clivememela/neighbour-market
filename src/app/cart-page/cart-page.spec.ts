@@ -68,4 +68,34 @@ describe('CartPage', () => {
       total: 0,
     });
   });
+
+  it('shows full item details including its description when clicked in the cart', () => {
+    cartData.next([
+      {
+        name: 'Test item',
+        price: 100,
+        category: 'test',
+        color: 'blue',
+        imageUrl: '',
+        description: 'Full item description',
+        id: 7,
+        quantity: 2,
+        productId: 1,
+        userId: 1,
+      },
+    ]);
+    fixture.detectChanges();
+
+    expect(fixture.nativeElement.textContent).toContain('Subtotal: R200');
+
+    fixture.nativeElement.querySelector('.item-image-button').click();
+    fixture.detectChanges();
+
+    expect(fixture.nativeElement.textContent).toContain('Full item description');
+    expect(fixture.nativeElement.textContent).toContain('Subtotal: R200');
+
+    fixture.nativeElement.querySelector('.cart-item-modal-close').click();
+    fixture.detectChanges();
+    expect(fixture.nativeElement.querySelector('.cart-item-modal')).toBeNull();
+  });
 });

@@ -1,7 +1,15 @@
+.picsum-img-wrapper {
+  overflow: hidden;
+  border-radius: 32px;
+  background-color: #f5f5f5;
+}
+
 .product-header-image {
   object-fit: contain;
   width: 100%;
   height: 600px;
+  border-radius: 32px !important;
+  clip-path: inset(0 round 32px);
 }
 .carousel-caption {
   position: static;

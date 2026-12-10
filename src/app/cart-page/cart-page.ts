@@ -20,6 +20,7 @@ import { MatDividerModule } from '@angular/material/divider';
 })
 export class CartPageComponent implements OnInit {
   cartData: cart[] | undefined;
+  selectedCartItem: cart | undefined;
   priceSummary: priceSummary = { price: 0, discount: 0, tax: 0, delivery: 0, total: 0 };
   showCheckout = false;
   ordering = false;
@@ -173,6 +174,14 @@ export class CartPageComponent implements OnInit {
 
   checkout() {
     this.showCheckout = true;
+  }
+
+  viewItemDetails(item: cart): void {
+    this.selectedCartItem = item;
+  }
+
+  closeItemDetails(): void {
+    this.selectedCartItem = undefined;
   }
 
   orderNow(data: { email: string; address: string; contact: string }) {

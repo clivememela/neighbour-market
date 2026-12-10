@@ -28,6 +28,14 @@
   flex-wrap: wrap;
   gap: 10px;
 }
+.detail-actions > button {
+  height: 40px;
+  min-height: 40px;
+}
+.detail-actions .quantity-group {
+  align-self: center;
+  margin-top: 0;
+}
 .color-row {
   display: flex;
   align-items: center;
@@ -37,6 +45,11 @@
 .description {
   margin-top: 12px;
   line-height: 1.6;
+}
+
+.product-total {
+  color: blue;
+  font-weight: 600;
 }
 
 .product-details img {
@@ -74,8 +87,4 @@
   .product-detail-image img {
     max-height: 300px;
   }
-}
-
-.quantity-group {
-  margin-top: 20px;
 }

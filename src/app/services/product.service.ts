@@ -1,6 +1,6 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
-import { BehaviorSubject, of } from 'rxjs';
+import { BehaviorSubject, of, tap } from 'rxjs';
 import { cart, order, product } from '../data-types';
 
 @Injectable({
@@ -8,6 +8,7 @@ import { cart, order, product } from '../data-types';
 })
 export class ProductService {
   cartData = new BehaviorSubject<(product | cart)[]>([]);
+  ordersData = new BehaviorSubject<order[]>([]);
   constructor(private http: HttpClient) {}
 
   addProduct(data: product) {
@@ -78,9 +79,27 @@ export class ProductService {
     }
   }
 
+  updateLocalCartQuantity(productId: number, quantity: number): boolean {
+    const storedCart = localStorage.getItem('localCart');
+    if (!storedCart) return false;
+
+    const storedItems: product[] = JSON.parse(storedCart);
+    let updated = false;
+    const items = storedItems.map((item) => {
+      if (item.id !== productId) return item;
+      updated = true;
+      return { ...item, quantity };
+    });
+    if (!updated) return false;
+
+    localStorage.setItem('localCart', JSON.stringify(items));
+    this.cartData.next(items);
+    return true;
+  }
+
   addToCart(cartData: cart) {
     console.warn('add to cart service called for data : ', cartData);
-    return this.http.post('http://localhost:3000/cart', cartData);
+    return this.http.post<cart>('http://localhost:3000/cart', cartData);
   }
 
   updateCartQuantity(cartId: number, quantity: number) {
@@ -111,14 +130,26 @@ export class ProductService {
   }
 
   orderNow(data: order) {
-    return this.http.post('http://localhost:3000/orders', data);
+    return this.http.post<order>('http://localhost:3000/orders', data).pipe(
+      tap((createdOrder) => {
+        this.ordersData.next([
+          ...this.ordersData.value.filter((order) => order.id !== createdOrder.id),
+          createdOrder,
+        ]);
+      }),
+    );
   }
 
   orderList() {
     const userStore = localStorage.getItem('user');
-    if (!userStore) return of([] as order[]);
+    if (!userStore) {
+      this.ordersData.next([]);
+      return of([] as order[]);
+    }
     const userData = JSON.parse(userStore);
-    return this.http.get<order[]>('http://localhost:3000/orders?userId=' + userData.id);
+    return this.http
+      .get<order[]>('http://localhost:3000/orders?userId=' + userData.id)
+      .pipe(tap((orders) => this.ordersData.next(orders)));
   }
 
   deleteCartItems(cartId: number) {
@@ -128,6 +159,10 @@ export class ProductService {
   }
 
   cancelOrder(orderId: number|undefined) {
-    return this.http.delete('http://localhost:3000/orders/' + orderId);
+    return this.http.delete('http://localhost:3000/orders/' + orderId).pipe(
+      tap(() => {
+        this.ordersData.next(this.ordersData.value.filter((order) => order.id !== orderId));
+      }),
+    );
   }
 }

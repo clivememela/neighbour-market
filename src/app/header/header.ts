@@ -1,4 +1,12 @@
-import { ChangeDetectorRef, Component, OnInit, PLATFORM_ID, inject } from '@angular/core';
+import {
+  ChangeDetectorRef,
+  Component,
+  ElementRef,
+  HostListener,
+  OnInit,
+  PLATFORM_ID,
+  inject,
+} from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
 import { RouterLink, Router } from '@angular/router';
 import { product } from '../data-types';
@@ -9,6 +17,7 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
+import { MatListModule } from '@angular/material/list';
 
 @Component({
   standalone: true,
@@ -19,6 +28,7 @@ import { MatInputModule } from '@angular/material/input';
     MatIconModule,
     MatFormFieldModule,
     MatInputModule,
+    MatListModule,
   ],
   selector: 'app-header',
   styleUrl: './header.css',
@@ -29,7 +39,9 @@ export class HeaderComponent implements OnInit {
   sellerName: string = '';
   userName: string = '';
   searchResult: undefined | product[];
+  activeSuggestionIndex = -1;
   cartItems = 0;
+  ordersCount = 0;
   private platformId = inject(PLATFORM_ID);
 
   constructor(
@@ -37,6 +49,7 @@ export class HeaderComponent implements OnInit {
     private product: ProductService,
     private userService: UserService,
     private cdr: ChangeDetectorRef,
+    private hostElement: ElementRef<HTMLElement>,
   ) {}
 
   private updateMenu() {
@@ -51,6 +64,7 @@ export class HeaderComponent implements OnInit {
       this.userName = userData.name;
       if (this.menuType !== 'user') {
         this.product.getCartList(userData.id);
+        this.product.orderList().subscribe();
       }
       this.menuType = 'user';
     } else {
@@ -65,6 +79,11 @@ export class HeaderComponent implements OnInit {
       this.cdr.detectChanges();
     });
 
+    this.product.ordersData.subscribe((orders) => {
+      this.ordersCount = orders.length;
+      this.cdr.detectChanges();
+    });
+
     this.userService.isLoggedIn$.subscribe(() => this.updateMenu());
 
     if (!isPlatformBrowser(this.platformId)) return;
@@ -73,7 +92,10 @@ export class HeaderComponent implements OnInit {
     if (cartData) this.cartItems = JSON.parse(cartData).length;
 
     this.router.events.subscribe((value: any) => {
-      if (value.url) this.updateMenu();
+      if (value.url) {
+        this.hideSearch();
+        this.updateMenu();
+      }
     });
   }
 
@@ -89,15 +111,88 @@ export class HeaderComponent implements OnInit {
   }
 
   searchProduct(query: KeyboardEvent) {
-    if (query.key === 'Enter') return;
+    if (['Enter', 'ArrowDown', 'ArrowUp', 'Escape', 'Tab'].includes(query.key)) return;
     const element = query.target as HTMLInputElement;
-    this.product.searchProduct(element.value).subscribe((result) => {
-      this.searchResult = result.slice(0, 5);
+    this.loadSearchResults(element.value);
+  }
+
+  handleSearchKeydown(event: KeyboardEvent, query: string): void {
+    const results = this.searchResult ?? [];
+    if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+      if (!results.length) return;
+      event.preventDefault();
+      const direction = event.key === 'ArrowDown' ? 1 : -1;
+      const currentIndex = this.activeSuggestionIndex;
+      this.activeSuggestionIndex =
+        currentIndex === -1
+          ? direction === 1
+            ? 0
+            : results.length - 1
+          : (currentIndex + direction + results.length) % results.length;
+      this.cdr.detectChanges();
+      return;
+    }
+
+    if (event.key === 'Escape') {
+      this.hideSearch();
+      return;
+    }
+
+    if (event.key === 'Enter') {
+      const selectedItem = results[this.activeSuggestionIndex];
+      if (selectedItem) {
+        event.preventDefault();
+        this.selectSuggestion(selectedItem);
+      } else {
+        this.submitSearch(query);
+      }
+    }
+  }
+
+  setActiveSuggestion(index: number): void {
+    this.activeSuggestionIndex = index;
+  }
+
+  selectSuggestion(item: product): void {
+    this.hideSearch();
+    this.router.navigate(['/details', item.id]);
+  }
+
+  onSearchFocus(query: string): void {
+    this.loadSearchResults(query);
+  }
+
+  private loadSearchResults(query: string): void {
+    const trimmedQuery = query.trim();
+    this.activeSuggestionIndex = -1;
+    const request = trimmedQuery
+      ? this.product.searchProduct(trimmedQuery)
+      : this.product.productList();
+
+    request.subscribe({
+      next: (result) => {
+        this.searchResult = trimmedQuery ? result.slice(0, 5) : result;
+        this.cdr.detectChanges();
+      },
+      error: (error: unknown) => {
+        console.error('Unable to load product search results', error);
+        this.searchResult = undefined;
+        this.cdr.detectChanges();
+      },
     });
   }
 
   hideSearch() {
     this.searchResult = undefined;
+    this.activeSuggestionIndex = -1;
+  }
+
+  @HostListener('document:click', ['$event'])
+  closeSearchOnOutsideClick(event: MouseEvent): void {
+    const searchContainer = this.hostElement.nativeElement.querySelector('.nav-search');
+    if (!searchContainer?.contains(event.target as Node)) {
+      this.hideSearch();
+    }
   }
 
   hideSearchAfterBlur() {
@@ -108,5 +203,10 @@ export class HeaderComponent implements OnInit {
     if (!val.trim()) return;
     this.hideSearch();
     this.router.navigate([`/search/${val.trim()}`]);
+  }
+
+  get activeSuggestionId(): string | null {
+    const activeItem = this.searchResult?.[this.activeSuggestionIndex];
+    return activeItem ? `product-suggestion-${activeItem.id}` : null;
   }
 }

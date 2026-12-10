@@ -9,19 +9,41 @@
             matInput
             type="text"
             #searchInput
+            role="combobox"
+            aria-autocomplete="list"
+            aria-controls="product-suggestion-list"
+            [attr.aria-expanded]="!!searchResult?.length"
+            [attr.aria-activedescendant]="activeSuggestionId"
+            (focus)="onSearchFocus(searchInput.value)"
+            (keydown)="handleSearchKeydown($event, searchInput.value)"
             (keyup)="searchProduct($event)"
-            (keyup.enter)="submitSearch(searchInput.value)"
             (blur)="hideSearchAfterBlur()"
           />
         </mat-form-field>
         @if (searchResult?.length) {
-          <ul class="suggested-search">
-            @for (item of searchResult; track item.id) {
-              <li>
-                <a [routerLink]="['/details', item.id]">{{ item.name }}</a>
-              </li>
+          <mat-nav-list
+            id="product-suggestion-list"
+            class="suggested-search"
+            aria-label="Product suggestions"
+            role="listbox"
+          >
+            @for (item of searchResult; track item.id; let index = $index) {
+              <a
+                mat-list-item
+                [id]="'product-suggestion-' + item.id"
+                [class.active]="activeSuggestionIndex === index"
+                [attr.aria-selected]="activeSuggestionIndex === index"
+                [routerLink]="['/details', item.id]"
+                (mouseenter)="setActiveSuggestion(index)"
+                (mousedown)="$event.preventDefault()"
+                (mouseup)="setActiveSuggestion(index)"
+              >
+                <img matListItemAvatar [src]="item.imageUrl" [alt]="item.name" loading="lazy" />
+                <span matListItemTitle>{{ item.name }}</span>
+                <span matListItemLine>{{ item.category }} &nbsp;|&nbsp; R{{ item.price }}</span>
+              </a>
             }
-          </ul>
+          </mat-nav-list>
         }
       </div>
       <button
@@ -38,34 +60,63 @@
   @switch (menuType) {
     @case ('default') {
       <ul class="nav-links nav-links-default">
-        <li><a mat-button routerLink=""><mat-icon>home</mat-icon>Home</a></li>
-        <li><a mat-button routerLink="seller-auth"><mat-icon>storefront</mat-icon>Seller</a></li>
         <li>
-          <a mat-button routerLink="cart-page"><mat-icon>shopping_cart</mat-icon>Cart({{ cartItems }})</a>
+          <a mat-button routerLink=""><mat-icon>home</mat-icon>Home</a>
         </li>
-        <li><a mat-button routerLink="user-auth"><mat-icon>login</mat-icon>Login or Sign-up</a></li>
+        <li>
+          <a mat-button routerLink="auth"><mat-icon>login</mat-icon>Login / Sign-up</a>
+        </li>
+        <li>
+          <a mat-button routerLink="cart-page"
+            ><mat-icon>shopping_cart</mat-icon>Cart({{ cartItems }})</a
+          >
+        </li>
       </ul>
     }
     @case ('seller') {
       <ul class="nav-links nav-links-seller">
-        <li><a mat-button routerLink="seller-home"><mat-icon>inventory_2</mat-icon>List</a></li>
-        <li><a mat-button routerLink="seller-add-product"><mat-icon>add_box</mat-icon>Add Product</a></li>
         <li>
-          <a mat-button style="text-transform: capitalize"><mat-icon>account_circle</mat-icon>{{ sellerName }}</a>
+          <a mat-button routerLink=""><mat-icon>home</mat-icon>Home</a>
         </li>
-        <li><a mat-button (click)="logout()"><mat-icon>logout</mat-icon>Logout</a></li>
+        <li>
+          <a mat-button routerLink="seller-home"><mat-icon>inventory_2</mat-icon>List</a>
+        </li>
+        <li>
+          <a mat-button routerLink="seller-add-product"><mat-icon>add_box</mat-icon>Add Product</a>
+        </li>
+        <li>
+          <a mat-button style="text-transform: capitalize"
+            ><mat-icon>account_circle</mat-icon>{{ sellerName }}</a
+          >
+        </li>
+        <li class="logout-item">
+          <a mat-button (click)="logout()"><mat-icon>logout</mat-icon>Logout</a>
+        </li>
       </ul>
     }
     @case ('user') {
       <ul class="nav-links nav-links-user">
-        <li><a mat-button routerLink="my-orders"><mat-icon>receipt_long</mat-icon>My Orders</a></li>
         <li>
-          <a mat-button style="text-transform: capitalize"><mat-icon>account_circle</mat-icon>{{ userName }}</a>
+          <a mat-button routerLink=""><mat-icon>home</mat-icon>Home</a>
         </li>
         <li>
-          <a mat-button routerLink="cart-page"><mat-icon>shopping_cart</mat-icon>Cart({{ cartItems }})</a>
+          <a mat-button routerLink="my-orders"
+            ><mat-icon>receipt_long</mat-icon>My Orders({{ ordersCount }})</a
+          >
         </li>
-        <li><a mat-button (click)="userLogout()"><mat-icon>logout</mat-icon>Logout</a></li>
+        <li>
+          <a mat-button style="text-transform: capitalize"
+            ><mat-icon>account_circle</mat-icon>{{ userName }}</a
+          >
+        </li>
+        <li>
+          <a mat-button routerLink="cart-page"
+            ><mat-icon>shopping_cart</mat-icon>Cart({{ cartItems }})</a
+          >
+        </li>
+        <li class="logout-item">
+          <a mat-button (click)="userLogout()"><mat-icon>logout</mat-icon>Logout</a>
+        </li>
       </ul>
     }
   }

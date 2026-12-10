@@ -9,7 +9,7 @@
   grid-template-columns: 220px 1fr auto;
   align-items: center;
   padding: 12px;
-  border-radius: 12px;
+  border-radius: 10px;
 }
 .search-state {
   max-width: 500px;

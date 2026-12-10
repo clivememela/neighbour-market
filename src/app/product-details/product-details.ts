@@ -20,6 +20,7 @@ export class ProductDetailsComponent implements OnInit {
   errorMessage?: string;
   productQuantity: number = 1;
   quantityError: string | undefined;
+  updatingQuantity = false;
   removeFromCart = false;
   cartData: undefined | product | cart;
   private currentProductId: string | undefined;
@@ -39,8 +40,14 @@ export class ProductDetailsComponent implements OnInit {
         (cartItem) =>
           this.currentProductId === (cartItem.productId ?? cartItem.id)?.toString(),
       );
+      const wasInCart = this.removeFromCart;
       this.cartData = item[0];
       this.removeFromCart = item.length > 0;
+      if (item[0]) {
+        this.productQuantity = item[0].quantity ?? 1;
+      } else if (wasInCart) {
+        this.productQuantity = 1;
+      }
       this.cdr.detectChanges();
     });
 
@@ -80,9 +87,12 @@ export class ProductDetailsComponent implements OnInit {
         const cartData = localStorage.getItem('localCart');
         if (cartData) {
           const items: product[] = JSON.parse(cartData);
-          this.removeFromCart = items.some(
-            (item) => this.currentProductId === item.id.toString(),
+          const item = items.find(
+            (cartItem) => this.currentProductId === cartItem.id.toString(),
           );
+          this.cartData = item;
+          this.removeFromCart = !!item;
+          this.productQuantity = item?.quantity ?? 1;
           this.cdr.detectChanges();
         }
 
@@ -94,12 +104,21 @@ export class ProductDetailsComponent implements OnInit {
   }
 
   handleQuantity(val: string) {
-    if (this.productQuantity < 20 && val === 'plus') {
-      this.productQuantity += 1;
-      this.quantityError = undefined;
-    } else if (this.productQuantity > 1 && val === 'min') {
-      this.productQuantity -= 1;
-      this.quantityError = undefined;
+    if (this.updatingQuantity) return;
+
+    const quantity =
+      val === 'plus' && this.productQuantity < 20
+        ? this.productQuantity + 1
+        : val === 'min' && this.productQuantity > 1
+          ? this.productQuantity - 1
+          : this.productQuantity;
+    if (quantity === this.productQuantity) return;
+
+    this.quantityError = undefined;
+    if (this.removeFromCart) {
+      this.persistQuantity(quantity);
+    } else {
+      this.productQuantity = quantity;
     }
   }
 
@@ -122,7 +141,60 @@ export class ProductDetailsComponent implements OnInit {
     }
 
     this.quantityError = undefined;
-    this.productQuantity = quantity;
+    if (this.removeFromCart) {
+      this.persistQuantity(quantity, input);
+    } else {
+      this.productQuantity = quantity;
+    }
+  }
+
+  private persistQuantity(quantity: number, input?: HTMLInputElement): void {
+    const oldQuantity = this.productQuantity;
+    const storedUser = isPlatformBrowser(this.platformId) ? localStorage.getItem('user') : null;
+
+    if (!storedUser) {
+      if (!this.productData) return;
+      if (!this.productService.updateLocalCartQuantity(this.productData.id, quantity)) {
+        this.quantityError = 'Unable to update quantity. Please try again.';
+        if (input) input.value = String(oldQuantity);
+        this.cdr.detectChanges();
+        return;
+      }
+      this.productQuantity = quantity;
+      this.quantityError = undefined;
+      return;
+    }
+
+    const cartId = this.cartData?.id;
+    if (cartId === undefined) {
+      this.quantityError = 'Unable to update quantity. Please try again.';
+      if (input) input.value = String(oldQuantity);
+      this.cdr.detectChanges();
+      return;
+    }
+
+    this.updatingQuantity = true;
+    this.productService.updateCartQuantity(cartId, quantity).subscribe({
+      next: (updatedCart) => {
+        this.productQuantity = updatedCart.quantity ?? quantity;
+        this.cartData = updatedCart;
+        this.productService.cartData.next(
+          this.productService.cartData.value.map((item) =>
+            item.id === cartId ? updatedCart : item,
+          ),
+        );
+        this.quantityError = undefined;
+        this.updatingQuantity = false;
+        this.cdr.detectChanges();
+      },
+      error: () => {
+        this.productQuantity = oldQuantity;
+        this.quantityError = 'Unable to update quantity. Please try again.';
+        this.updatingQuantity = false;
+        if (input) input.value = String(oldQuantity);
+        this.cdr.detectChanges();
+      },
+    });
   }
 
   addToCart() {
@@ -144,6 +216,8 @@ export class ProductDetailsComponent implements OnInit {
       delete cartData.id;
       this.productService.addToCart(cartData).subscribe((result) => {
         if (result) {
+          this.cartData = result;
+          this.productQuantity = result.quantity ?? this.productQuantity;
           this.productService.getCartList(userId);
           this.removeFromCart = true;
         }

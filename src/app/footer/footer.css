@@ -19,6 +19,9 @@ ul {
   bottom: 0;
   left: 0;
   width: 100%;
+  height: var(--app-footer-height, 120px);
+  min-height: var(--app-footer-height, 120px);
+  box-sizing: border-box;
   z-index: 100;
   box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.18);
 }
@@ -34,6 +37,8 @@ ul {
   justify-content: center;
   flex-wrap: wrap;
   gap: 2px;
+  max-height: 74px;
+  overflow: hidden;
 }
 
 .footer ul li a {
@@ -57,5 +62,11 @@ ul {
     height: 28px;
     padding: 0 5px;
     font-size: 11px;
+  }
+}
+
+@media (min-width: 601px) and (max-width: 900px) {
+  .footer ul {
+    max-height: 110px;
   }
 }

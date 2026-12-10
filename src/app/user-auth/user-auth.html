@@ -1,32 +1,101 @@
 <div class="user-auth">
-  @if (!showLogin) {
-    <mat-card class="auth-card sign-up">
-      <h1>User Signup</h1>
-      <form #userSignUp="ngForm" class="common-form" (ngSubmit)="signUp(userSignUp.value)">
-        <mat-form-field appearance="outline"><mat-label>User name</mat-label><input matInput name="name" ngModel required /></mat-form-field>
-        <mat-form-field appearance="outline"><mat-label>Email</mat-label><input matInput type="email" name="email" ngModel email required /></mat-form-field>
-        <mat-form-field appearance="outline"><mat-label>Password</mat-label><input matInput type="password" name="password" ngModel minlength="2" maxlength="20" required /></mat-form-field>
-        <button mat-flat-button color="primary" [disabled]="userSignUp.invalid"><mat-icon>person_add</mat-icon>Sign Up</button>
-        <p>Already Have Account? <a mat-button color="primary" (click)="openLogin()"><mat-icon>login</mat-icon>Login</a></p>
-      </form>
-    </mat-card>
-  }
-  @if (showLogin) {
-    <mat-card class="auth-card login">
-      <h1>User Login</h1>
-      <form #userLogin="ngForm" class="common-form" (ngSubmit)="login(userLogin.value)">
-        <p class="error-p">{{ authError }}</p>
-        <mat-form-field appearance="outline"><mat-label>Email</mat-label><input matInput type="email" name="email" ngModel email #email="ngModel" required /></mat-form-field>
-        @if (email.invalid && email.touched) {
-          <p class="error-p">Please enter valid email</p>
+  <mat-card class="auth-card">
+    @if (!accountType) {
+      <div class="account-choice">
+        <h1>Login / Sign-up</h1>
+        <p>Choose the account type you want to continue with.</p>
+        <button mat-flat-button color="primary" type="button" (click)="chooseAccount('user')">
+          <mat-icon>person</mat-icon>
+          Continue as User
+        </button>
+        <button mat-flat-button color="primary" type="button" (click)="chooseAccount('seller')">
+          <mat-icon>storefront</mat-icon>
+          Continue as Seller
+        </button>
+      </div>
+    } @else {
+      <div class="auth-heading">
+        <button mat-button type="button" class="back-button" (click)="chooseAnotherAccount()">
+          <mat-icon>arrow_back</mat-icon>
+          Choose account
+        </button>
+        <h1>{{ accountType === 'user' ? 'User' : 'Seller' }} {{ showLogin ? 'Login' : 'Sign-up' }}</h1>
+        @if (accountType === 'seller') {
+          <p>Manage your products and sales efficiently</p>
         }
-        <mat-form-field appearance="outline"><mat-label>Password</mat-label><input matInput type="password" name="password" ngModel minlength="2" maxlength="20" #password="ngModel" required /></mat-form-field>
-        @if (password.invalid && password.touched) {
-          <p class="error-p">Please enter valid password</p>
-        }
-        <button mat-flat-button color="primary" [disabled]="userLogin.invalid"><mat-icon>login</mat-icon>Login</button>
-        <p>Want to Create an Account? <a mat-button color="primary" (click)="openSignUp()"><mat-icon>person_add</mat-icon>Sign Up</a></p>
-      </form>
-    </mat-card>
-  }
+      </div>
+
+      @if (showLogin) {
+        <form #loginForm="ngForm" class="common-form" (ngSubmit)="login(loginForm.value)">
+          @if (authError) {
+            <p class="error-p" role="alert">{{ authError }}</p>
+          }
+          <mat-form-field appearance="outline">
+            <mat-label>Email</mat-label>
+            <input matInput type="email" name="email" ngModel email #email="ngModel" required />
+          </mat-form-field>
+          @if (email.invalid && email.touched) {
+            <p class="error-p">Please enter a valid email</p>
+          }
+          <mat-form-field appearance="outline">
+            <mat-label>Password</mat-label>
+            <input matInput type="password" name="password" ngModel minlength="2" maxlength="20" #password="ngModel" required />
+          </mat-form-field>
+          @if (password.invalid && password.touched) {
+            <p class="error-p">Please enter a valid password</p>
+          }
+          <button mat-flat-button color="primary" type="submit" [disabled]="loginForm.invalid">
+            <mat-icon>login</mat-icon>
+            Login
+          </button>
+          <p class="auth-switch">
+            Don't have an account?
+            <button mat-button type="button" color="primary" (click)="openSignUp()">
+              <mat-icon>person_add</mat-icon>
+              Sign-up
+            </button>
+          </p>
+        </form>
+      } @else {
+        <form #signUpForm="ngForm" class="common-form" (ngSubmit)="signUp(signUpForm.value)">
+          @if (authError) {
+            <p class="error-p" role="alert">{{ authError }}</p>
+          }
+          <mat-form-field appearance="outline">
+            <mat-label>Name</mat-label>
+            <input matInput name="name" ngModel required #name="ngModel" />
+          </mat-form-field>
+          <mat-form-field appearance="outline">
+            <mat-label>Email</mat-label>
+            <input matInput type="email" name="email" ngModel email required #signupEmail="ngModel" />
+          </mat-form-field>
+          @if (signupEmail.invalid && signupEmail.touched) {
+            <p class="error-p">Please enter a valid email</p>
+          }
+          <mat-form-field appearance="outline">
+            <mat-label>Password</mat-label>
+            <input matInput type="password" name="password" ngModel minlength="2" maxlength="20" required #signupPassword="ngModel" />
+          </mat-form-field>
+          <mat-form-field appearance="outline">
+            <mat-label>Confirm password</mat-label>
+            <input matInput type="password" name="confirmPassword" ngModel required />
+          </mat-form-field>
+          @if (passwordMismatch) {
+            <p class="error-p" role="alert">Passwords do not match</p>
+          }
+          <button mat-flat-button color="primary" type="submit" [disabled]="signUpForm.invalid">
+            <mat-icon>person_add</mat-icon>
+            Sign-up
+          </button>
+          <p class="auth-switch">
+            Already have an account?
+            <button mat-button type="button" color="primary" (click)="openLogin()">
+              <mat-icon>login</mat-icon>
+              Login
+            </button>
+          </p>
+        </form>
+      }
+    }
+  </mat-card>
 </div>

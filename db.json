@@ -134,10 +134,58 @@
       "color": "white",
       "description": "this is a Samsung product",
       "imageUrl": "https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcSOO1JDPUNwcPiqzHYhaL_zpJA0Ymlr6mD9sSgTPad_JYdrk-o",
-      "quantity": 1,
+      "quantity": 9,
       "productId": 1,
       "userId": 5,
       "id": 1
+    },
+    {
+      "name": "Google Pixel Watch 5 45 mm Smartwatch",
+      "price": "2000",
+      "category": "Watch",
+      "color": "Olive",
+      "description": "Noise smart watch for man and women both",
+      "imageUrl": "https://cdn.jiostore.online/v2/jmd-asp/jdprod/wrkr/products/pictures/item/free/original/google/494832736/0/RsZTxyNPUX-uOn0tt6R4-Google-Pixel-Watch-5-Olive-494832736-i-1.jpg",
+      "quantity": 5,
+      "productId": 7,
+      "userId": 5,
+      "id": 2
+    },
+    {
+      "name": "HP Laptop",
+      "price": "50000",
+      "category": "Laptop",
+      "color": "Silver",
+      "description": "HP laptop for students and professionals",
+      "imageUrl": "https://www.91-cdn.com/hub/wp-content/uploads/2022/07/Top-laptop-brands-in-India.jpg",
+      "quantity": 5,
+      "productId": 3,
+      "userId": 5,
+      "id": 3
+    },
+    {
+      "name": "Levi Jeans",
+      "price": "5000",
+      "category": "Jeans",
+      "color": "Blue",
+      "description": "Comfortable jeans for men",
+      "imageUrl": "https://www.filmibeat.com/wimg/desktop/2012/12/13548612746596.jpg",
+      "quantity": 7,
+      "productId": 5,
+      "userId": 5,
+      "id": 4
+    },
+    {
+      "name": "Toy Truck",
+      "price": "500",
+      "category": "Toy",
+      "color": "Red",
+      "description": "A toy for a 5-year-old child",
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0011/8367/8476/products/Truck2_1400x.png?v=1662789388",
+      "quantity": 1,
+      "productId": 6,
+      "userId": 5,
+      "id": 5
     }
   ],
   "orders": [

@@ -6,7 +6,9 @@
       </div>
       <mat-card-content class="details">
         <h1>{{ productData.name }}</h1>
-        <h3>Price: R{{ productData.price }}</h3>
+        <h3>Price per item: R{{ productData.price }}</h3>
+        <p><b>Quantity:</b> {{ productQuantity }}</p>
+        <p class="product-total"><b>Total price:</b> R{{ productData.price * productQuantity }}</p>
         <p><b>Category:</b> {{ productData.category }}</p>
         <div class="color-row">
           <b>Color:</b>
@@ -29,14 +31,15 @@
         }
         <div class="quantity-group">
           <button mat-mini-fab color="primary" type="button" aria-label="Decrease quantity"
-            (click)="handleQuantity('min')" [disabled]="productQuantity <= 1"><mat-icon>remove</mat-icon></button>
+            (click)="handleQuantity('min')" [disabled]="updatingQuantity || productQuantity <= 1"><mat-icon>remove</mat-icon></button>
           <input #quantityInput type="number" class="quantity-value" name="productQuantity"
             min="1" max="20" step="1" inputmode="numeric" [value]="productQuantity"
             (change)="changeQuantityFromInput(quantityInput.value, quantityInput)"
+            [disabled]="updatingQuantity"
             aria-label="Quantity" [attr.aria-invalid]="quantityError ? 'true' : 'false'"
             [attr.aria-describedby]="quantityError ? 'product-quantity-error' : null" />
           <button mat-mini-fab color="primary" type="button" aria-label="Increase quantity"
-            (click)="handleQuantity('plus')" [disabled]="productQuantity >= 20"><mat-icon>add</mat-icon></button>
+            (click)="handleQuantity('plus')" [disabled]="updatingQuantity || productQuantity >= 20"><mat-icon>add</mat-icon></button>
         </div>
         @if (quantityError) {
           <p id="product-quantity-error" class="quantity-error" role="alert">{{ quantityError }}</p>

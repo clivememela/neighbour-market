@@ -3,6 +3,7 @@
 }
 
 .container {
+  --app-footer-height: 120px;
   display: flex;
   flex-direction: column;
   min-height: 100vh;
@@ -10,5 +11,17 @@
 
 .app-shell {
   flex: 1;
-  padding: 16px 5% 80px;
+  padding: 16px 5% calc(var(--app-footer-height) + 24px);
+}
+
+@media (min-width: 601px) and (max-width: 900px) {
+  .container {
+    --app-footer-height: 160px;
+  }
+}
+
+@media (max-width: 600px) {
+  .container {
+    --app-footer-height: 96px;
+  }
 }

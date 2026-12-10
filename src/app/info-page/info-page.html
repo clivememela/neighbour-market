@@ -1,0 +1,98 @@
+<main class="info-page">
+  @if (page(); as currentPage) {
+    <mat-card class="info-card">
+      <h1>{{ currentPage.title }}</h1>
+      <p class="info-introduction">{{ currentPage.introduction }}</p>
+
+      @if (slug() === 'sitemap') {
+        <aside class="account-note" role="note">
+          <b>NB:</b><b> Home, Policies , Terms and Conditions, Help Center, and FAQ</b> are
+          accessible to all users without requiring a <b>user</b> or <b>seller</b> account.
+        </aside>
+        <aside class="account-note" role="note">
+          <b>NB:</b> You need a user account to sign in. If you don't have one, select
+          <b>Login / Sign-up</b> to sign up. <b>Cart</b> and <b>My Orders</b> are available to user
+          accounts.
+        </aside>
+        <aside class="account-note" role="note">
+          <b>NB:</b> You need a seller account to sign in. If you don't have one, select
+          <b>Become a Seller</b> to sign up. <b>Seller Products</b> and <b>Add Product</b> are
+          available to seller accounts. As a seller, you can manage your products, view orders, and
+          track sales. You can also access the seller dashboard to analyze your performance and make
+          informed business decisions.
+        </aside>
+        <aside class="account-note" role="note">
+          <b>NB:</b> As a user, you can browse products, add items to your cart, and place orders.
+          You can also track your order status.
+        </aside>
+
+        <nav class="sitemap-links" aria-label="Site pages">
+          <a mat-button routerLink="/"><mat-icon>home</mat-icon>Home</a>
+          <a mat-button href="/auth" (click)="loginSignUpClick($event)">
+            <mat-icon>login</mat-icon>Login / Sign-up
+          </a>
+          <a
+            mat-button
+            href="/auth?role=user&mode=login"
+            data-user-destination="cart-page"
+            (click)="loginSignUpClick($event)"
+          >
+            <mat-icon>shopping_cart</mat-icon>Cart
+          </a>
+          <a
+            mat-button
+            href="/auth?role=user&mode=login"
+            data-user-destination="my-orders"
+            (click)="loginSignUpClick($event)"
+          >
+            <mat-icon>receipt_long</mat-icon>My Orders
+          </a>
+
+          <a
+            mat-button
+            href="/auth?role=seller&mode=signup"
+            (click)="sellerActionClick($event, 'become-seller')"
+          >
+            <mat-icon>storefront</mat-icon>Become a Seller
+          </a>
+          <a mat-button href="/seller-home" (click)="sellerActionClick($event, 'seller-home')"
+            ><mat-icon>inventory_2</mat-icon>Seller Products</a
+          >
+          <a
+            mat-button
+            href="/seller-add-product"
+            (click)="sellerActionClick($event, 'seller-add-product')"
+            ><mat-icon>add_box</mat-icon>Add Product</a
+          >
+          <a mat-button routerLink="/pages/policies"><mat-icon>policy</mat-icon>Policies</a>
+          <a mat-button routerLink="/pages/terms-and-conditions">
+            <mat-icon>description</mat-icon>Terms and Conditions
+          </a>
+          <a mat-button routerLink="/pages/help-center">
+            <mat-icon>support_agent</mat-icon>Help Center
+          </a>
+          <a mat-button routerLink="/pages/faq"><mat-icon>help_outline</mat-icon>FAQ</a>
+        </nav>
+      } @else {
+        @for (section of currentPage.sections; track section.heading) {
+          <section class="info-section">
+            <h2>{{ section.heading }}</h2>
+            @for (paragraph of section.paragraphs; track paragraph) {
+              <p>{{ paragraph }}</p>
+            }
+          </section>
+        }
+      }
+
+      <a mat-button routerLink="/">
+        <mat-icon>arrow_back</mat-icon>
+        Back to Home
+      </a>
+    </mat-card>
+  } @else {
+    <mat-card class="info-card" role="alert">
+      <h1>Page not found</h1>
+      <a mat-button routerLink="/"><mat-icon>home</mat-icon>Back to Home</a>
+    </mat-card>
+  }
+</main>

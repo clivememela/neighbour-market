@@ -76,7 +76,10 @@
                 <p>
                   <b>{{ item.name }}</b>
                 </p>
-                <p>Price: R{{ item.price }} &nbsp;|&nbsp; Qty: {{ item.quantity }}</p>
+                <p>Price per item: R{{ item.price }} &nbsp;|&nbsp; Qty: {{ item.quantity ?? 1 }}</p>
+                <p class="modal-item-subtotal">
+                  Subtotal: R{{ item.price * (item.quantity ?? 1) }}
+                </p>
               </div>
             </div>
           }
@@ -93,9 +96,9 @@
               <h5>Item Details</h5>
               <p><b>Name:</b> {{ selectedItem.name }}</p>
               <p><b>Description:</b> {{ selectedItem.description }}</p>
-              <p><b>Price:</b> R{{ selectedItem.price }}</p>
-              <p><b>Quantity:</b> {{ selectedItem.quantity }}</p>
-              <p><b>Subtotal:</b> R{{ selectedItem.price * (selectedItem.quantity ?? 0) }}</p>
+              <p><b>Price per item:</b> R{{ selectedItem.price }}</p>
+              <p><b>Quantity:</b> {{ selectedItem.quantity ?? 1 }}</p>
+              <p><b>Subtotal:</b> R{{ selectedItem.price * (selectedItem.quantity ?? 1) }}</p>
             </div>
           }
         }

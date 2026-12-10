@@ -1,31 +1,64 @@
-.user-auth h1{
-    margin-top: 50px;
-    margin-bottom: 80px;
-    color: blue;  
-    text-align: center; 
+.user-auth {
+  min-height: 520px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px 100px;
 }
 
-.user-auth {
-    min-height: 520px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin-bottom: 100px;
-}
 .auth-card {
-  width: 420px;
+  width: 440px;
   max-width: 92vw;
   padding: 24px;
   box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
 }
-.auth-card .common-form {
-  width: 100%;
-}
+
+.auth-card .common-form,
 .auth-card mat-form-field {
   width: 100%;
 }
 
-.user-auth a{
-    color: blue;
-    cursor: pointer;
+.account-choice,
+.auth-heading {
+  text-align: center;
+}
+
+.account-choice h1,
+.auth-heading h1 {
+  color: blue;
+  margin: 8px 0 12px;
+}
+
+.account-choice > p,
+.auth-heading > p {
+  color: #555;
+  margin: 0 0 24px;
+}
+
+.account-choice button:not(.back-button) {
+  width: 100%;
+  margin-top: 12px;
+}
+
+.auth-heading .back-button {
+  margin-right: auto;
+  display: flex;
+}
+
+.auth-switch {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 12px;
+}
+
+.auth-switch button {
+  color: blue;
+}
+
+.error-p {
+  color: #b00020;
+  margin: 0 0 8px;
 }

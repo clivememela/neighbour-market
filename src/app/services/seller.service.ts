@@ -44,7 +44,7 @@ export class SellerService {
 
   userLogin(data: login) {
     return this.http
-      .get<login[]>(`http://localhost:3000/sellers?email=${data.email}&password=${data.password}`, {
+      .get<signUp[]>(`http://localhost:3000/sellers?email=${data.email}&password=${data.password}`, {
         observe: 'response',
       });
   }
