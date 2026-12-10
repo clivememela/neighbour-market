@@ -1,28 +1,37 @@
 @if (popularProducts.length) {
-  <ngb-carousel [showNavigationArrows]="true" [showNavigationIndicators]="true">
-    @for (item of popularProducts; track item.id) {
-      <ng-template ngbSlide>
-        <div class="picsum-img-wrapper">
-          <a routerLink="/details/{{ item.id }}">
-            <img
-              class="product-header-image"
-              [src]="item.imageUrl"
-              [alt]="item.name"
-              width="1200"
-              height="600"
-            />
-          </a>
-        </div>
-        <div class="carousel-caption">
-          <h3>{{ item.name }}</h3>
-          <p>{{ item.description }}</p>
-        </div>
-      </ng-template>
-    }
-  </ngb-carousel>
+  <section class="market-hero" aria-label="Featured market finds">
+    <ngb-carousel [showNavigationArrows]="true" [showNavigationIndicators]="true">
+      @for (item of popularProducts; track item.id) {
+        <ng-template ngbSlide>
+          <article class="hero-slide">
+            <div class="hero-copy">
+              <p class="eyebrow">Market edit</p>
+              <h2>{{ item.name }}</h2>
+              <p>{{ item.description }}</p>
+              <a mat-flat-button routerLink="/details/{{ item.id }}">
+                <mat-icon>arrow_forward</mat-icon>
+                Shop this find
+              </a>
+            </div>
+            <div class="picsum-img-wrapper">
+              <a routerLink="/details/{{ item.id }}" [attr.aria-label]="'View ' + item.name">
+                <img class="product-header-image" [src]="item.imageUrl" [alt]="item.name" width="1200" height="600" />
+              </a>
+            </div>
+          </article>
+        </ng-template>
+      }
+    </ngb-carousel>
+  </section>
 }
 <div class="product-list-wrapper">
-  <h2>Trending Products</h2>
+  <header class="section-heading">
+    <div>
+      <p class="eyebrow">Fresh this week</p>
+      <h2>Trending at the market</h2>
+    </div>
+    <span>{{ trendingProducts.length }} finds</span>
+  </header>
   <div class="product-grid">
     @for (item of trendingProducts; track item.id) {
       <mat-card class="product-item">
@@ -40,12 +49,12 @@
             View Details
           </button>
           @if (isInCart(item.id)) {
-            <button mat-flat-button color="primary" (click)="removeFromCart(item)">
+            <button mat-flat-button class="remove-control" color="primary" (click)="removeFromCart(item)">
               <mat-icon>remove_shopping_cart</mat-icon>
               Remove
             </button>
           } @else {
-            <button mat-flat-button color="primary" (click)="addToCart(item)">
+            <button mat-flat-button class="add-control" color="primary" (click)="addToCart(item)">
               <mat-icon>add_shopping_cart</mat-icon>
               Add
             </button>

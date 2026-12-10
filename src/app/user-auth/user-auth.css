@@ -1,64 +1,55 @@
 .user-auth {
   min-height: 520px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  display: grid;
+  place-items: center;
   padding: 24px 16px 100px;
 }
-
 .auth-card {
-  width: 440px;
+  width: 460px;
   max-width: 92vw;
-  padding: 24px;
-  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+  padding: 28px;
+  border: 1px solid var(--market-line) !important;
+  background:
+    linear-gradient(135deg, rgb(221 229 215 / 55%), transparent 38%),
+    var(--market-paper) !important;
+  box-shadow: var(--shadow-raised);
 }
-
 .auth-card .common-form,
-.auth-card mat-form-field {
-  width: 100%;
-}
-
+.auth-card mat-form-field { width: 100%; }
 .account-choice,
-.auth-heading {
-  text-align: center;
-}
-
+.auth-heading { text-align: center; }
 .account-choice h1,
 .auth-heading h1 {
-  color: blue;
   margin: 8px 0 12px;
+  color: var(--market-forest);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 38px;
 }
-
 .account-choice > p,
-.auth-heading > p {
-  color: #555;
-  margin: 0 0 24px;
+.auth-heading > p { margin: 0 0 24px; color: var(--market-muted); }
+.account-choice button:not(.back-button) { width: 100%; margin-top: 12px; }
+.auth-heading .back-button { display: flex; margin-right: auto; color: var(--market-forest); }
+.auth-switch { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 4px; margin-top: 12px; }
+.auth-card .mat-mdc-unelevated-button {
+  --mat-button-filled-container-color: var(--market-terracotta);
+  --mat-button-filled-label-text-color: #fff;
+  background: var(--market-terracotta);
+  color: #fff;
 }
 
-.account-choice button:not(.back-button) {
-  width: 100%;
-  margin-top: 12px;
-}
-
-.auth-heading .back-button {
-  margin-right: auto;
-  display: flex;
-}
-
-.auth-switch {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 4px;
-  margin-top: 12px;
-}
-
-.auth-switch button {
-  color: blue;
-}
-
-.error-p {
-  color: #b00020;
-  margin: 0 0 8px;
+@media (max-width: 600px) {
+  .user-auth {
+    width: 100%;
+    min-height: 0;
+    padding: 12px 0 112px;
+  }
+  .auth-card {
+    width: 100%;
+    max-width: 100%;
+    padding: 20px 16px;
+  }
+  .account-choice h1,
+  .auth-heading h1 {
+    font-size: 32px;
+  }
 }

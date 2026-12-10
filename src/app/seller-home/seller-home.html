@@ -19,7 +19,7 @@
     <tbody>
       @for (item of productList; track item.id) {
         <tr>
-          <td><img src="{{ item.imageUrl }}" /></td>
+          <td><img [src]="item.imageUrl" [alt]="item.name" /></td>
           <td>{{ item.name }}</td>
           <td>R{{ item.price }}</td>
           <td>{{ item.color }}</td>

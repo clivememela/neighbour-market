@@ -11,7 +11,7 @@
           <mat-form-field appearance="outline"><mat-label>Description</mat-label><textarea matInput name="description" rows="4" required [ngModel]="productData.description" (ngModelChange)="clearMessage()"></textarea></mat-form-field>
           <mat-form-field appearance="outline"><mat-label>Image URL</mat-label><input matInput name="imageUrl" required [ngModel]="productData.imageUrl" (ngModelChange)="clearMessage()" /></mat-form-field>
           @if (updateProductMessage) {
-            <p class="message-p" [style.color]="messageSuccess ? 'green' : 'red'">{{ updateProductMessage }}</p>
+            <p class="message-p" [class.success]="messageSuccess" [class.error]="!messageSuccess">{{ updateProductMessage }}</p>
           }
           <button mat-flat-button color="primary" type="submit" [disabled]="updateProduct.invalid">
             <mat-icon>save</mat-icon>

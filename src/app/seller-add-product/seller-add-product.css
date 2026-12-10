@@ -1,16 +1,26 @@
-.add-product-header {
-  width: 400px;
-  margin: auto;
-  text-align: center;
-  color: blue;
-}
+.add-product { padding: 16px 0 100px; }
 .product-form-card {
-  max-width: 520px;
-  margin: 40px auto 100px;
-  padding: 16px;
-  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+  max-width: 560px;
+  margin: 24px auto;
+  padding: 20px;
+  border: 1px solid var(--market-line) !important;
+  box-shadow: var(--shadow-raised);
 }
+.product-form-card mat-card-title { color: var(--market-forest); font-family: Georgia, "Times New Roman", serif; font-size: 30px; }
 .product-form-card mat-form-field,
-.product-form-card .common-form {
-  width: 100%;
+.product-form-card .common-form { width: 100%; }
+.message-p.success { color: var(--market-success) !important; }
+.message-p.error { color: var(--market-danger) !important; }
+
+@media (max-width: 600px) {
+  .add-product {
+    width: 100%;
+    padding-inline: 0;
+  }
+  .product-form-card {
+    width: 100%;
+    max-width: 100%;
+    margin: 12px 0;
+    padding: 16px;
+  }
 }

@@ -1,46 +1,63 @@
 .search-results {
-  max-width: 900px;
-  margin: 24px auto;
+  max-width: 980px;
+  margin: 32px auto;
   display: grid;
-  gap: 16px;
+  gap: 14px;
 }
 .search-item {
   display: grid;
-  grid-template-columns: 220px 1fr auto;
+  grid-template-columns: 190px 1fr auto;
   align-items: center;
-  padding: 12px;
-  border-radius: 10px;
+  padding: 14px;
+  border: 1px solid var(--market-line) !important;
+  background: var(--market-paper) !important;
+  box-shadow: var(--shadow-soft);
 }
 .search-state {
-  max-width: 500px;
-  margin: 40px auto;
+  max-width: 560px;
+  margin: 64px auto;
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 12px;
-  padding: 24px;
+  padding: 28px;
+  border: 1px solid var(--market-line) !important;
+  background: var(--market-paper) !important;
+  color: var(--market-muted);
   text-align: center;
 }
 .search-image {
   display: block;
+  background: #f1efe7;
+  border-radius: 8px;
 }
 .search-item img{
-    width: 180px;
+    width: 170px;
     object-fit: contain;
-    height: 180px;
+    height: 170px;
+    margin: 0;
+    mix-blend-mode: multiply;
 }
 .search-item h3{
-    color: blue;
+    margin: 0 0 10px;
+    color: var(--market-forest);
+    font-family: Georgia, "Times New Roman", serif;
     font-size: 24px;
 }
 .search-item h3 a {
-  color: #1a237e;
+  color: var(--market-forest);
   text-decoration: none;
 }
 .search-item p{
     margin-bottom: 5px;
 }
 .search-item span{margin-right: 10px;}
+.search-item .mat-mdc-unelevated-button {
+  --mat-button-filled-container-color: var(--market-terracotta);
+  --mat-button-filled-label-text-color: #fff;
+  background: var(--market-terracotta);
+  color: #fff;
+}
 
 @media (max-width: 700px) {
   .search-item {

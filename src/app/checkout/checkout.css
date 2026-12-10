@@ -1,19 +1,17 @@
-.checkout h1{
-    text-align:center;
-    margin-top: 50px;
-    margin-bottom: 50px;
-    color: blue;
+.checkout { padding: 16px 0 100px; }
+.checkout h1 {
+  margin: 0 0 28px;
+  color: var(--market-forest);
+  font-family: Georgia, "Times New Roman", serif;
+  text-align: center;
+  font-size: clamp(34px, 5vw, 48px);
 }
-.checkout h3{
-    text-align: center;
-    margin-top: 15px;
-    margin-bottom: 15px;
-    color: blue;
-}
+.checkout h3 { margin: 16px 0; color: var(--market-forest); text-align: center; }
 .checkout mat-card {
   padding: 16px;
   margin-bottom: 16px;
-  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+  border: 1px solid var(--market-line) !important;
+  box-shadow: var(--shadow-soft);
 }
 .checkout mat-form-field,
 .checkout .common-form {

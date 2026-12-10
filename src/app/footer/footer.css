@@ -10,20 +10,20 @@ ul {
   height: auto;
   min-height: 72px;
   padding: 8px 5%;
-  border-top: 0;
-  color: blue;
+  border-top: 1px solid rgb(255 255 255 / 12%);
+  color: #fff;
   text-align: center;
   font-size: 0.875rem;
-  background-color: #fff;
+  background: var(--market-forest);
   position: fixed;
   bottom: 0;
   left: 0;
   width: 100%;
-  height: var(--app-footer-height, 120px);
-  min-height: var(--app-footer-height, 120px);
+  height: var(--app-footer-height);
+  min-height: var(--app-footer-height);
   box-sizing: border-box;
   z-index: 100;
-  box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.18);
+  box-shadow: 0 -8px 24px rgb(25 59 53 / 12%);
 }
 
 .footer p {
@@ -42,13 +42,14 @@ ul {
 }
 
 .footer ul li a {
-  color: blue;
+  color: #fff;
   text-decoration: none;
 }
 
 @media (max-width: 600px) {
   .footer {
-    min-height: 96px;
+    height: 112px;
+    min-height: 112px;
     padding: 6px 2%;
   }
 
@@ -66,7 +67,11 @@ ul {
 }
 
 @media (min-width: 601px) and (max-width: 900px) {
+  .footer {
+    height: 136px;
+    min-height: 136px;
+  }
   .footer ul {
-    max-height: 110px;
+    max-height: 96px;
   }
 }

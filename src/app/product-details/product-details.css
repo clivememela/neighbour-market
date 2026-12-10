@@ -2,24 +2,45 @@
   display: flex;
   align-items: flex-start;
   gap: 2rem;
-  padding: 1rem;
+  padding: 24px 0 100px;
 }
 .product-detail-card {
   width: 100%;
   display: grid;
   grid-template-columns: minmax(280px, 45%) 1fr;
-  padding: 20px;
-  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+  padding: 18px;
+  border: 1px solid var(--market-line) !important;
+  box-shadow: var(--shadow-raised);
 }
 .product-detail-image {
   display: flex;
   align-items: center;
   justify-content: center;
+  min-height: 460px;
+  border-radius: 10px;
+  background: #f1efe7;
+  overflow: hidden;
 }
 .product-detail-image img {
   width: 100%;
-  max-height: 420px;
+  max-height: 440px;
   object-fit: contain;
+  mix-blend-mode: multiply;
+}
+.details { padding: clamp(20px, 4vw, 44px) !important; border: 0 !important; }
+.details h1 { margin: 0 0 12px; font-family: Georgia, "Times New Roman", serif; font-size: clamp(34px, 5vw, 52px); line-height: 1; }
+.details h3 { color: var(--market-terracotta); }
+.product-total { color: var(--market-forest); font-size: 20px; }
+.description { color: var(--market-muted); }
+.detail-actions .mat-mdc-unelevated-button,
+.detail-actions .mat-mdc-fab,
+.detail-actions .mat-mdc-mini-fab {
+  --mat-button-filled-container-color: var(--market-terracotta);
+  --mat-button-filled-label-text-color: #fff;
+  --mat-fab-container-color: var(--market-terracotta);
+  --mat-fab-foreground-color: #fff;
+  background: var(--market-terracotta);
+  color: #fff;
 }
 .detail-actions {
   grid-column: 2;
@@ -48,7 +69,7 @@
 }
 
 .product-total {
-  color: blue;
+  color: var(--market-forest);
   font-weight: 600;
 }
 
@@ -60,7 +81,7 @@
 
 .product-details h1,
 .product-details .price {
-  color: blue;
+  color: var(--market-forest);
 }
 
 .product-color {

@@ -1,5 +1,5 @@
 <mat-toolbar class="nav" role="navigation" aria-label="Main navigation">
-  <h1 class="brand"><a routerLink="">E-Commerce</a></h1>
+  <h1 class="brand"><a routerLink="" aria-label="Neighbour Market home">Neighbour <span>Market</span></a></h1>
   @if (menuType !== 'seller') {
     <div class="nav-search">
       <div class="search-field">
@@ -85,7 +85,7 @@
           <a mat-button routerLink="seller-add-product"><mat-icon>add_box</mat-icon>Add Product</a>
         </li>
         <li>
-          <a mat-button style="text-transform: capitalize"
+          <a mat-button class="account-name"
             ><mat-icon>account_circle</mat-icon>{{ sellerName }}</a
           >
         </li>
@@ -105,7 +105,7 @@
           >
         </li>
         <li>
-          <a mat-button style="text-transform: capitalize"
+          <a mat-button class="account-name"
             ><mat-icon>account_circle</mat-icon>{{ userName }}</a
           >
         </li>

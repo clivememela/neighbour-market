@@ -1,39 +1,13 @@
-.product-list {
-  text-align: center;
-  color: blue;
-}
-
-table {
-  margin: auto;
-  border-collapse: collapse;
-}
-
-img {
-  height: 100px;
-  width: 100px;
-}
-
-table td,
-table th {
-  border: 1px solid blue;
-  padding: 10px;
-  min-width: 160px;
-  text-align: center;
-}
-.seller-table-wrapper {
-  overflow-x: auto;
-  width: 100%;
-}
+.product-list { min-height: 480px; color: var(--market-forest); text-align: center; }
 .product-list mat-card {
-  max-width: 1100px;
-  margin: 20px auto;
-  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+  max-width: 1180px;
+  margin: 20px auto 100px;
+  border: 1px solid var(--market-line) !important;
+  box-shadow: var(--shadow-soft);
 }
-
-.adjust-update-link {
-  margin-left: 10px;
-}
-
-.delete-icon {
-  cursor: pointer;
-}
+.seller-table-wrapper { overflow-x: auto; width: 100%; }
+.product-list table { width: 100%; margin: auto; border-collapse: collapse; background: var(--market-paper); }
+.product-list th { background: var(--market-sage); color: var(--market-forest); font-size: 13px; }
+.product-list td,
+.product-list th { min-width: 130px; padding: 12px 10px; border: 1px solid var(--market-line); text-align: left; }
+.product-list img { width: 88px; height: 88px; object-fit: contain; background: #f1efe7; }

@@ -15,17 +15,13 @@
     @for (order of orderData; track order.id) {
       <div class="row order-row">
         <div class="col-sm-1">
-          <img
-            class="order-img"
-            src="https://www.clipartmax.com/png/middle/210-2106541_track-my-order-beach-volleyball.png"
-            alt=""
-          />
+          <mat-icon class="order-img" aria-hidden="true">local_shipping</mat-icon>
         </div>
         <div class="col-sm-2">
           <span>#{{ order.id }}</span>
         </div>
         <div class="col-sm-3">
-          <span class="view-link" (click)="viewOrder(order)">View Order</span>
+          <button type="button" class="view-link" (click)="viewOrder(order)">View Order</button>
         </div>
         <div class="col-sm-2">
           <span>R{{ order.totalPrice }}</span>
@@ -49,7 +45,9 @@
     <mat-card class="modal-box" (click)="$event.stopPropagation()">
       <div class="modal-header">
         <h3>Order #{{ selectedOrder.id }}</h3>
-        <span class="modal-close" (click)="closeModal()">✕</span>
+        <button type="button" mat-icon-button class="modal-close" (click)="closeModal()" aria-label="Close order details">
+          <mat-icon>close</mat-icon>
+        </button>
       </div>
       <div class="modal-body">
         <p><b>Email:</b> {{ selectedOrder.email }}</p>

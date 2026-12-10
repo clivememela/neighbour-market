@@ -15,7 +15,7 @@
         </button>
       </form>
     </mat-card-content>
-    <p class="message-p" [style.color]="messageSuccess ? 'green' : 'red'">
+    <p class="message-p" [class.success]="messageSuccess" [class.error]="!messageSuccess">
       {{ addProductMessage }}
     </p>
   </mat-card>
